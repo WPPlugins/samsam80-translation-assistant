@@ -1,8 +1,8 @@
-=== samsam80 Translation Assistant with OpenAI and WPML ===
+=== Translation Assistant with OpenAI and WPML ===
 Tags: translation, multilingual, wpml, artificial intelligence, openai
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -86,6 +86,12 @@ Translation Assistant can block the operation and ask you to cancel the in-progr
 = Is there a Premium edition? =
 
 A separate Premium add-on can provide additional functionality such as scheduled automations. The WordPress.org edition remains fully functional on its own for manual translation and bulk queue processing, provided WPML and an OpenAI API key are available.
+
+== Screenshots ==
+
+1. Translation Assistant Dashboard — Monitor translated articles, queue status, recent translations and system health at a glance.
+2. Configure and Launch AI Translations — Connect OpenAI, choose languages and publication settings, then translate WordPress articles with WPML.
+3. Complete Translation History — Track successful translations, filter operations and review translated articles at a glance.
 
 == Changelog ==
 
