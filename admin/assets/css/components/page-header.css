@@ -1,0 +1,90 @@
+/* Translation Assistant — shared page header component */
+
+.sta-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.sta-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.sta-page-icon {
+    position: relative;
+    display: flex;
+    flex: 0 0 64px;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    box-shadow: 0 8px 22px rgba(79, 70, 229, .22);
+}
+
+.sta-page-icon img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 92px;
+    height: 92px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+}
+
+.sta-page-heading > div:last-child {
+    min-width: 0;
+}
+
+.sta-page-heading h1 {
+    margin: 0 0 5px;
+    color: #1d2327;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.sta-page-heading p {
+    margin: 0;
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media screen and (max-width: 782px) {
+    .sta-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sta-page-heading {
+        align-items: center;
+    }
+
+    .sta-page-icon {
+        flex-basis: 58px;
+        width: 58px;
+        height: 58px;
+        border-radius: 15px;
+    }
+
+    .sta-page-icon img {
+        width: 84px;
+        height: 84px;
+    }
+}
+
+.sta-page-header * { box-sizing: border-box; }

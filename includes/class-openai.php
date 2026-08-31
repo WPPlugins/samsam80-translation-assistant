@@ -1,0 +1,469 @@
+<?php
+
+class SAMSAM80_TA_OpenAI
+{
+
+    private $apiKey;
+
+    private $model;
+
+    public function __construct()
+    {
+
+        $options = get_option(
+            'samsam80_ta_settings',
+            []
+        );
+
+        $this->apiKey = $options['api_key'] ?? '';
+
+        $this->model = $options['model'] ?? 'gpt-5-mini';
+
+    }
+
+    public function testConnection()
+    {
+
+        $response = wp_remote_post(
+
+            'https://api.openai.com/v1/responses',
+
+            [
+
+                'timeout' => 60,
+
+                'headers' => [
+
+                    'Authorization' => 'Bearer '.$this->apiKey,
+
+                    'Content-Type' => 'application/json'
+
+                ],
+
+                'body' => wp_json_encode([
+
+                    'model' => $this->model,
+
+                    'input' => 'Réponds uniquement par OK.'
+
+                ])
+
+            ]
+
+        );
+
+        if (is_wp_error($response)) {
+
+            return $response;
+
+        }
+
+        $code = wp_remote_retrieve_response_code(
+            $response
+        );
+
+        $body = json_decode(
+            wp_remote_retrieve_body($response),
+            true
+        );
+
+        if ($code != 200) {
+
+            return new WP_Error(
+
+                'openai',
+
+                $body['error']['message']
+                ?? __('Erreur inconnue', 'samsam80-translation-assistant')
+
+            );
+
+        }
+
+        return true;
+
+    }
+
+    public function translate(
+        WP_Post $post,
+        string $source,
+        string $target
+    )
+    {
+
+    }
+
+    /**
+     * Traduit les données d'un article avec OpenAI.
+     *
+     * @param array $payload Données préparées par SAMSAM80_TA_Translator::preparePayload().
+     *
+     * @return array
+     *
+     * @throws RuntimeException En cas d'erreur API ou de réponse invalide.
+     */
+    public function translatePost(array $payload): array
+    {
+        $apiKey = get_option('samsam80_ta_settings', [])['api_key'] ?? '';
+        if (empty($apiKey)) {
+            throw new RuntimeException(
+                esc_html__('La clé API OpenAI n’est pas configurée.', 'samsam80-translation-assistant')
+            );
+        }
+
+        $requiredFields = [
+            'post_id',
+            'post_type',
+            'source_language',
+            'target_language',
+            'title',
+            'excerpt',
+            'content',
+            'slug',
+            'date',
+        ];
+
+        foreach ($requiredFields as $field) {
+            if (!array_key_exists($field, $payload)) {
+                throw new InvalidArgumentException(
+                    sprintf(
+                        /* translators: %s: dynamic value. */
+                        esc_html__('Le champ "%s" est absent du payload.', 'samsam80-translation-assistant'),
+                        esc_html($field)
+                    )
+                );
+            }
+        }
+
+        /*
+        * On transforme le payload en JSON afin de le transmettre
+        * proprement au modèle.
+        */
+        $articleJson = wp_json_encode(
+            [
+                'title'   => $payload['title'],
+                'excerpt' => $payload['excerpt'],
+                'content' => $payload['content'],
+                'slug'    => $payload['slug'],
+            ],
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+        );
+
+        if ($articleJson === false) {
+            throw new RuntimeException(
+                esc_html__('Impossible de convertir l’article en JSON.', 'samsam80-translation-assistant')
+            );
+        }
+
+        $instructions = sprintf(
+            'Tu es un traducteur professionnel spécialisé dans les articles WordPress.
+
+    Traduis l’article de la langue "%s" vers la langue "%s".
+
+    Règles obligatoires :
+    - Traduis fidèlement le titre, l’extrait et le contenu.
+    - Ne résume pas le texte.
+    - Ne supprime aucune information.
+    - Conserve exactement la structure HTML.
+    - Conserve les commentaires et balises Gutenberg comme :
+    <!-- wp:paragraph -->
+    <!-- /wp:paragraph -->
+    - Conserve les balises HTML telles que <p>, <strong>, <em>, <a>, <ul> et <li>.
+    - Ne traduis pas les URL.
+    - Ne transforme pas le contenu en Markdown.
+    - Corrige uniquement les petites erreurs typographiques évidentes.
+    - Génère un slug naturel dans la langue cible.
+    - Le slug doit être en minuscules.
+    - Le slug ne doit contenir ni accent, ni espace, ni caractère spécial.
+    - Réponds uniquement avec les données demandées.',
+            $payload['source_language'],
+            $payload['target_language']
+        );
+
+        $requestBody = [
+            /*
+            * Tu peux remplacer ce modèle par celui enregistré
+            * dans les réglages de ton plugin.
+            */
+            'model' => 'gpt-5-mini',
+
+            'instructions' => $instructions,
+
+            'input' => [
+                [
+                    'role'    => 'user',
+                    'content' => [
+                        [
+                            'type' => 'input_text',
+                            'text' => $articleJson,
+                        ],
+                    ],
+                ],
+            ],
+
+            /*
+            * Le format structuré impose la présence exacte
+            * des quatre champs traduits.
+            */
+            'text' => [
+                'format' => [
+                    'type'   => 'json_schema',
+                    'name'   => 'translated_wordpress_post',
+                    'strict' => true,
+
+                    'schema' => [
+                        'type' => 'object',
+
+                        'properties' => [
+                            'title' => [
+                                'type'        => 'string',
+                                'description' => 'Titre traduit de l’article.',
+                            ],
+
+                            'excerpt' => [
+                                'type'        => 'string',
+                                'description' => 'Extrait traduit de l’article.',
+                            ],
+
+                            'content' => [
+                                'type'        => 'string',
+                                'description' => 'Contenu traduit avec la structure Gutenberg et HTML conservée.',
+                            ],
+
+                            'slug' => [
+                                'type'        => 'string',
+                                'description' => 'Slug traduit en minuscules, sans accents ni espaces.',
+                            ],
+                        ],
+
+                        'required' => [
+                            'title',
+                            'excerpt',
+                            'content',
+                            'slug',
+                        ],
+
+                        'additionalProperties' => false,
+                    ],
+                ],
+            ],
+
+            /*
+            * Évite que les données soient conservées
+            * comme réponse réutilisable côté API.
+            */
+            'store' => false,
+        ];
+
+        $response = wp_remote_post(
+            'https://api.openai.com/v1/responses',
+            [
+                'timeout' => 180,
+
+                'headers' => [
+                    'Authorization' => 'Bearer ' . $apiKey,
+                    'Content-Type'  => 'application/json',
+                ],
+
+                'body' => wp_json_encode(
+                    $requestBody,
+                    JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+                ),
+            ]
+        );
+
+
+        /*
+        * Erreur WordPress, réseau, DNS, SSL ou délai dépassé.
+        */
+        /*if (is_wp_error($response)) {
+            throw new RuntimeException(
+                esc_html__('Erreur de connexion à OpenAI : ', 'samsam80-translation-assistant')
+                . esc_html($response->get_error_message())
+            );
+        }*/
+
+       /* if (is_wp_error($response)) {
+
+            wp_send_json_error([
+                'message' => esc_html($response->get_error_message()),
+            ]);
+        }*/
+//print_r("translatePost openAI"); die();
+        $statusCode = wp_remote_retrieve_response_code($response);
+        $responseBody = wp_remote_retrieve_body($response);
+
+        $decodedResponse = json_decode($responseBody, true);
+
+        /*
+        * Erreur HTTP renvoyée par OpenAI.
+        */
+        if ($statusCode < 200 || $statusCode >= 300) {
+
+            $errorMessage = $decodedResponse['error']['message']
+                ?? __('Erreur inconnue renvoyée par OpenAI.', 'samsam80-translation-assistant');
+
+            switch ($statusCode) {
+
+                case 400:
+                    throw new RuntimeException(
+                        esc_html__('La requête envoyée à OpenAI est invalide.', 'samsam80-translation-assistant')
+                    );
+
+                case 401:
+                    throw new RuntimeException(
+                        esc_html__('La clé API OpenAI est invalide ou a expiré.', 'samsam80-translation-assistant')
+                    );
+
+                case 403:
+                    throw new RuntimeException(
+                        esc_html__('Votre compte OpenAI n\'est pas autorisé à utiliser cette fonctionnalité.', 'samsam80-translation-assistant')
+                    );
+
+                case 404:
+                    throw new RuntimeException(
+                        esc_html__('Le modèle OpenAI demandé est introuvable.', 'samsam80-translation-assistant')
+                    );
+
+                case 429:
+                    throw new RuntimeException(
+                        esc_html__('Votre quota OpenAI est épuisé ou la limite de requêtes a été atteinte. Vérifiez votre facturation OpenAI.', 'samsam80-translation-assistant')
+                    );
+
+                case 500:
+                case 502:
+                case 503:
+                    throw new RuntimeException(
+                        esc_html__('Les serveurs OpenAI sont momentanément indisponibles. Veuillez réessayer dans quelques minutes.', 'samsam80-translation-assistant')
+                    );
+
+                default:
+                    throw new RuntimeException(
+                        sprintf(
+                            /* translators: 1: dynamic value, 2: dynamic value. */
+                            esc_html__('Erreur OpenAI (%1$d) : %2$s', 'samsam80-translation-assistant'),
+                            esc_html((string) $statusCode),
+                            esc_html($errorMessage)
+                        )
+                    );
+            }
+        }
+
+        if (!is_array($decodedResponse)) {
+            throw new RuntimeException(
+                esc_html__('La réponse renvoyée par OpenAI n\'est pas un JSON valide.', 'samsam80-translation-assistant')
+            );
+        }
+
+        /*
+        * Recherche du bloc output_text.
+        *
+        * Une réponse de l’API Responses contient normalement :
+        *
+        * output
+        *   └── message
+        *       └── content
+        *           └── output_text
+        */
+        $translatedJson = null;
+
+        foreach ($decodedResponse['output'] ?? [] as $outputItem) {
+            if (($outputItem['type'] ?? '') !== 'message') {
+                continue;
+            }
+
+            foreach ($outputItem['content'] ?? [] as $contentItem) {
+                if (($contentItem['type'] ?? '') === 'refusal') {
+                    throw new RuntimeException(
+                        esc_html__('OpenAI a refusé la traduction : ', 'samsam80-translation-assistant')
+                        . esc_html((string) ($contentItem['refusal'] ?? esc_html__('raison inconnue', 'samsam80-translation-assistant')))
+                    );
+                }
+
+                if (
+                    ($contentItem['type'] ?? '') === 'output_text'
+                    && isset($contentItem['text'])
+                ) {
+                    $translatedJson = $contentItem['text'];
+                    break 2;
+                }
+            }
+        }
+
+        if (empty($translatedJson)) {
+            throw new RuntimeException(
+                esc_html__('OpenAI n’a retourné aucun texte traduit.', 'samsam80-translation-assistant')
+            );
+        }
+
+        $translation = json_decode($translatedJson, true);
+
+        if (!is_array($translation)) {
+            throw new RuntimeException(
+                esc_html__('La traduction retournée par OpenAI n’est pas un JSON valide.', 'samsam80-translation-assistant')
+            );
+        }
+
+        $translatedFields = [
+            'title',
+            'excerpt',
+            'content',
+            'slug',
+        ];
+
+        foreach ($translatedFields as $field) {
+            if (
+                !isset($translation[$field])
+                || !is_string($translation[$field])
+            ) {
+                throw new RuntimeException(
+                    sprintf(
+                        'Le champ traduit "%s" est absent ou invalide.',
+                        esc_html($field)
+                    )
+                );
+            }
+        }
+
+        /*
+        * On nettoie seulement le slug.
+        * Il ne faut pas appliquer sanitize_text_field() au contenu,
+        * sinon WordPress supprimerait une partie du HTML.
+        */
+        $translation['slug'] = sanitize_title(
+            $translation['slug']
+        );
+
+        /*
+        * On conserve les informations nécessaires à la création
+        * de la traduction WordPress et à son rattachement WPML.
+        */
+        return [
+            'source_post_id' => (int) $payload['post_id'],
+
+            'post_type' => $payload['post_type'],
+
+            'source_language' => $payload['source_language'],
+
+            'target_language' => $payload['target_language'],
+
+            'title' => $translation['title'],
+
+            'excerpt' => $translation['excerpt'],
+
+            'content' => $translation['content'],
+
+            'slug' => $translation['slug'],
+
+            'date' => $payload['date'],
+
+            /*
+            * Informations utiles pour les logs et le calcul du coût.
+            */
+            'openai_response_id' => $decodedResponse['id'] ?? null,
+
+            'usage' => $decodedResponse['usage'] ?? [],
+        ];
+    }
+
+}

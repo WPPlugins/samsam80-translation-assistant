@@ -1,0 +1,82 @@
+/* Translation Assistant — shared forms */
+.sta-field-label label,
+.sta-field-title,
+.sta-language-control label,
+.sta-language-field label,
+.sta-ids-section > label {
+    display: block;
+    margin-bottom: 6px;
+    color: #344054;
+    font-weight: 600;
+}
+
+.sta-field-label p {
+    max-width: 330px;
+    margin: 0;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sta-field-control select,
+.sta-language-control select,
+.sta-language-field select {
+    width: 100%;
+    min-height: 42px;
+    border-color: #d0d5dd;
+    border-radius: 7px;
+}
+
+.sta-language-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    color: #667085;
+}
+
+.sta-inline-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 10px;
+    color: #667085;
+    font-size: 12px;
+}
+
+.sta-inline-tip .dashicons {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    color: #4f46e5;
+    font-size: 17px;
+}
+
+.sta-number-control {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.sta-number-control input {
+    width: 70px;
+    min-height: 40px;
+    border: 0;
+    border-right: 1px solid #eaecf0;
+    border-left: 1px solid #eaecf0;
+    border-radius: 0;
+    text-align: center;
+    box-shadow: none;
+}
+
+.sta-number-button {
+    width: 40px;
+    border: 0;
+    color: #344054;
+    background: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+.sta-number-button:hover { background: #f9fafb; }

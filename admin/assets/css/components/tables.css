@@ -1,0 +1,7 @@
+/* Translation Assistant — shared table styles */
+.sta-table-wrapper { overflow-x: auto; }
+.sta-table { width: 100%; border-collapse: collapse; }
+.sta-table th { color: #344054; font-size: 12px; font-weight: 600; text-align: left; }
+.sta-table th,
+.sta-table td { padding: 13px 14px; border-bottom: 1px solid #eaecf0; vertical-align: middle; }
+.sta-table tbody tr:last-child td { border-bottom: 0; }

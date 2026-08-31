@@ -1,0 +1,66 @@
+/* Translation Assistant — shared statistic cards */
+.sta-mini-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 96px;
+    padding: 18px 20px;
+}
+
+.sta-mini-stat-icon,
+.sta-mini-icon,
+.sta-summary-icon {
+    display: inline-flex;
+    flex: 0 0 52px;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+    margin: 0;
+    padding: 0;
+    border-radius: 14px;
+    line-height: 1;
+}
+
+.sta-mini-stat-icon .dashicons,
+.sta-mini-icon .dashicons,
+.sta-summary-icon .dashicons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 26px;
+    line-height: 26px;
+}
+
+.sta-icon-purple { color: #6d5dfc; background: #f3f0ff; }
+.sta-icon-green { color: #16a34a; background: #eaf8ef; }
+.sta-icon-red { color: #dc2626; background: #fef2f2; }
+.sta-icon-blue { color: #2563eb; background: #eff6ff; }
+.sta-icon-gray { color: #667085; background: #f2f4f7; }
+.sta-icon-orange { color: #d97706; background: #fffaeb; }
+
+@media screen and (max-width: 782px) {
+    .sta-mini-stat-icon,
+    .sta-mini-icon,
+    .sta-summary-icon {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+    .sta-mini-stat-icon .dashicons,
+    .sta-mini-icon .dashicons,
+    .sta-summary-icon .dashicons {
+        width: 24px;
+        height: 24px;
+        font-size: 24px;
+        line-height: 24px;
+    }
+}

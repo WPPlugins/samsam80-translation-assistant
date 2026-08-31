@@ -1,0 +1,71 @@
+/* Translation Assistant — shared buttons */
+.sta-translation-page .button,
+.sta-automations-page .button,
+.sta-history-page .button,
+.sta-diagnostics-page .button,
+.sta-dashboard .button {
+    box-sizing: border-box;
+}
+
+.sta-header-button,
+.sta-header-action,
+.sta-run-button,
+.sta-save-button,
+.sta-filter-actions .button,
+.sta-card-actions .button,
+.sta-dashboard-actions .button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px;
+    line-height: 1 !important;
+    text-decoration: none;
+}
+
+.sta-header-button .dashicons,
+.sta-header-action .dashicons,
+.sta-run-button .dashicons,
+.sta-save-button .dashicons,
+.sta-filter-actions .button .dashicons,
+.sta-card-actions .button .dashicons,
+.sta-dashboard-actions .button .dashicons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 18px;
+    line-height: 18px;
+    vertical-align: middle;
+}
+
+.sta-button-primary,
+.sta-save-button,
+.sta-run-button,
+.sta-header-action,
+.sta-filter-button {
+    border-color: #4f46e5 !important;
+    color: #fff !important;
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+}
+
+.sta-button-secondary,
+.sta-header-button,
+.sta-reset-button,
+.sta-cancel-button {
+    border-color: #d0d5dd !important;
+    color: #344054 !important;
+    background: #fff !important;
+}
+
+.sta-button-primary:hover,
+.sta-save-button:hover,
+.sta-run-button:hover,
+.sta-header-action:hover,
+.sta-filter-button:hover {
+    border-color: #4338ca !important;
+    color: #fff !important;
+    filter: brightness(.97);
+}

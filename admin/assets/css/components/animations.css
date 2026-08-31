@@ -1,0 +1,31 @@
+/* Translation Assistant — shared micro-interactions */
+.sta-settings-card,
+.sta-stat-card,
+.sta-mini-stat,
+.sta-panel,
+.sta-automation-card,
+.sta-filter-card,
+.sta-history-results,
+.sta-results-card {
+    transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+}
+
+.sta-stat-card:hover,
+.sta-mini-stat:hover,
+.sta-automation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 24, 40, .08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sta-settings-card,
+    .sta-stat-card,
+    .sta-mini-stat,
+    .sta-panel,
+    .sta-automation-card,
+    .sta-filter-card,
+    .sta-history-results,
+    .sta-results-card {
+        transition: none;
+    }
+}

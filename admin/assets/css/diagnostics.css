@@ -1,0 +1,616 @@
+/* ===== diagnostics.php ===== */
+.sta-diagnostics-page {
+    max-width: 1400px;
+    margin-top: 24px;
+    color: #1d2327;
+}
+
+.sta-diagnostics-page * {
+    box-sizing: border-box;
+}
+
+.sta-header-button {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 15px !important;
+    border-color: #d0d5dd !important;
+    border-radius: 7px !important;
+    color: #344054 !important;
+    background: #ffffff !important;
+    font-weight: 600;
+}
+
+.sta-header-button .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+.sta-global-status {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.sta-global-success {
+    border-color: #abefc6;
+    background: #ecfdf3;
+}
+
+.sta-global-warning {
+    border-color: #fedf89;
+    background: #fffaeb;
+}
+
+.sta-global-failed {
+    border-color: #fecdca;
+    background: #fef3f2;
+}
+
+.sta-global-status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .72);
+}
+
+.sta-global-status-icon .dashicons {
+    width: 23px;
+    height: 23px;
+    font-size: 23px;
+}
+
+.sta-global-success .sta-global-status-icon {
+    color: #067647;
+}
+
+.sta-global-warning .sta-global-status-icon {
+    color: #b54708;
+}
+
+.sta-global-failed .sta-global-status-icon {
+    color: #b42318;
+}
+
+.sta-global-status-content {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sta-global-status-content strong {
+    color: #344054;
+    font-size: 15px;
+}
+
+.sta-global-status-content span {
+    color: #667085;
+    font-size: 12px;
+}
+
+.sta-global-status-score {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.sta-global-status-score strong {
+    color: #101828;
+    font-size: 22px;
+}
+
+.sta-global-status-score span {
+    color: #667085;
+    font-size: 11px;
+}
+
+.sta-diagnostic-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.sta-diagnostics-page .sta-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 88px;
+    padding: 17px;
+    border: 1px solid #e4e7ec;
+    border-radius: 11px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(16, 24, 40, .05);
+}
+
+.sta-diagnostics-page .sta-summary-icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+}
+
+.sta-diagnostics-page .sta-summary-icon .dashicons {
+    width: 21px;
+    height: 21px;
+    font-size: 21px;
+}
+
+.sta-icon-purple {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.sta-icon-green {
+    color: #059669;
+    background: #ecfdf3;
+}
+
+.sta-icon-orange {
+    color: #d97706;
+    background: #fffaeb;
+}
+
+.sta-icon-red {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+.sta-diagnostics-page .sta-summary-card > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sta-diagnostics-page .sta-summary-card > div > strong {
+    color: #101828;
+    font-size: 23px;
+}
+
+.sta-diagnostics-page .sta-summary-card > div > span:last-child {
+    color: #667085;
+    font-size: 12px;
+}
+
+.sta-diagnostic-runner,
+.sta-results-card,
+.sta-diagnostic-help {
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(16, 24, 40, .05);
+}
+
+.sta-diagnostic-runner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 20px;
+    padding: 20px 22px;
+}
+
+.sta-runner-content {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.sta-runner-icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.sta-runner-icon .dashicons {
+    width: 22px;
+    height: 22px;
+    font-size: 22px;
+}
+
+.sta-runner-content h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+}
+
+.sta-runner-content p {
+    margin: 0;
+    color: #667085;
+    font-size: 12px;
+}
+
+.sta-runner-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.sta-openai-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.sta-openai-option > input {
+    position: absolute;
+    opacity: 0;
+}
+
+.sta-checkbox {
+    position: relative;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #98a2b3;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+.sta-openai-option input:checked + .sta-checkbox {
+    border-color: #6d5dfc;
+    background: #6d5dfc;
+}
+
+.sta-openai-option input:checked + .sta-checkbox::after {
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 6px;
+    height: 11px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: rotate(45deg);
+}
+
+.sta-openai-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sta-openai-label strong {
+    color: #344054;
+    font-size: 12px;
+}
+
+.sta-openai-label small {
+    color: #667085;
+    font-size: 11px;
+}
+
+.sta-run-button {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px !important;
+    padding: 0 17px !important;
+    border-color: #4f46e5 !important;
+    border-radius: 7px !important;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    ) !important;
+    font-weight: 600 !important;
+}
+
+.sta-run-button .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+.sta-results-card {
+    overflow: hidden;
+}
+
+.sta-results-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.sta-results-header h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.sta-results-header p {
+    margin: 0;
+    color: #667085;
+    font-size: 12px;
+}
+
+.sta-skipped-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: #475467;
+    background: #f2f4f7;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sta-diagnostic-list {
+    padding: 0 22px;
+}
+
+.sta-diagnostic-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.sta-diagnostic-item:last-child {
+    border-bottom: 0;
+}
+
+.sta-result-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+}
+
+.sta-result-icon .dashicons {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+}
+
+.sta-result-icon-success {
+    color: #067647;
+    background: #ecfdf3;
+}
+
+.sta-result-icon-warning {
+    color: #b54708;
+    background: #fffaeb;
+}
+
+.sta-result-icon-failed {
+    color: #b42318;
+    background: #fef3f2;
+}
+
+.sta-result-icon-skipped {
+    color: #475467;
+    background: #f2f4f7;
+}
+
+.sta-result-content {
+    min-width: 0;
+}
+
+.sta-result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.sta-result-heading strong {
+    color: #344054;
+    font-size: 14px;
+}
+
+.sta-result-content p {
+    margin: 5px 0 0;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sta-status-badge {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sta-status-success {
+    color: #067647;
+    background: #ecfdf3;
+}
+
+.sta-status-warning {
+    color: #b54708;
+    background: #fffaeb;
+}
+
+.sta-status-failed {
+    color: #b42318;
+    background: #fef3f2;
+}
+
+.sta-status-skipped {
+    color: #475467;
+    background: #f2f4f7;
+}
+
+.sta-diagnostic-help {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 18px 20px;
+}
+
+.sta-help-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    color: #d97706;
+    background: #fffaeb;
+}
+
+.sta-diagnostic-help h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.sta-diagnostic-help p {
+    margin: 0;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sta-diagnostic-help > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sta-diagnostic-help > a .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+.sta-empty-state {
+    padding: 60px 25px;
+    text-align: center;
+}
+
+.sta-empty-state > .dashicons {
+    width: 44px;
+    height: 44px;
+    color: #98a2b3;
+    font-size: 44px;
+}
+
+.sta-empty-state h3 {
+    margin: 14px 0 7px;
+}
+
+.sta-empty-state p {
+    color: #667085;
+}
+
+@media screen and (max-width: 1100px) {
+    .sta-diagnostic-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sta-diagnostic-runner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sta-runner-form {
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .sta-diagnostics-page {
+        margin-right: 10px;
+    }
+
+    .sta-header-button {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .sta-global-status {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .sta-global-status-score {
+        grid-column: span 2;
+        align-items: flex-start;
+        padding-top: 12px;
+        border-top: 1px solid rgba(152, 162, 179, .25);
+    }
+
+    .sta-diagnostic-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .sta-runner-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sta-run-button {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .sta-result-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .sta-diagnostic-help {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .sta-diagnostic-help > a {
+        grid-column: span 2;
+        margin-top: 7px;
+    }
+}
+
+/* Alignement de l’icône du bouton Run diagnostics */
+.sta-diagnostics-page .sta-run-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+    line-height: 1 !important;
+}
+
+.sta-diagnostics-page .sta-run-button .dashicons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 19px;
+    line-height: 19px;
+    vertical-align: middle;
+}

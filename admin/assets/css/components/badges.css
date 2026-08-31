@@ -1,0 +1,28 @@
+/* Translation Assistant — shared badges */
+.sta-status-badge,
+.sta-stat-badge,
+.sta-filter-active,
+.sta-page-indicator,
+.sta-editing-badge,
+.sta-count-badge,
+.sta-skipped-badge,
+.sta-language-pill,
+.sta-execution-badge,
+.sta-result-badge,
+.sta-automation-reference {
+    box-sizing: border-box;
+}
+
+.sta-status-success,
+.sta-result-badge.is-success,
+.sta-stat-badge-success,
+.sta-badge-enabled { color: #067647; background: #ecfdf3; }
+
+.sta-status-warning,
+.sta-stat-badge-warning { color: #b54708; background: #fffaeb; }
+
+.sta-status-failed,
+.sta-result-badge.is-failed { color: #b42318; background: #fef3f2; }
+
+.sta-status-skipped,
+.sta-badge-disabled { color: #475467; background: #f2f4f7; }
