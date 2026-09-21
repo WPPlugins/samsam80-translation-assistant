@@ -135,6 +135,21 @@ document.addEventListener('DOMContentLoaded', function () {
             data.failed
         );
 
+        updateText(
+            'sta-input-tokens',
+            formatNumber(data.input_tokens)
+        );
+
+        updateText(
+            'sta-output-tokens',
+            formatNumber(data.output_tokens)
+        );
+
+        updateText(
+            'sta-estimated-cost',
+            '$' + Number(data.estimated_cost || 0).toFixed(4)
+        );
+
         updateQueueBadges(
             Number(data.queue_count || 0)
         );
@@ -144,6 +159,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? data.queue
                 : []
         );
+    }
+
+    function formatNumber(value) {
+        return Number(value || 0).toLocaleString();
     }
 
     function updateText(id, value) {
@@ -323,17 +342,30 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /*
-     * Refresh shortly after opening, then every 10 seconds.
+     * Refresh shortly after opening, then every 5 seconds while the
+     * translation queue is active. When the queue is empty, use a
+     * lighter 30-second refresh. This keeps counters and OpenAI usage
+     * current without generating unnecessary admin requests.
      */
-    window.setTimeout(
-        refreshDashboard,
-        1500
-    );
+    let refreshTimer = null;
 
-    window.setInterval(
-        refreshDashboard,
-        10000
-    );
+    function scheduleRefresh(delay) {
+        window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(
+            async function () {
+                await refreshDashboard();
+
+                const pending = Number(
+                    document.getElementById('sta-pending-count')?.textContent || 0
+                );
+
+                scheduleRefresh(pending > 0 ? 5000 : 30000);
+            },
+            delay
+        );
+    }
+
+    scheduleRefresh(1500);
 
     /*
      * Refresh immediately when returning to the browser tab.

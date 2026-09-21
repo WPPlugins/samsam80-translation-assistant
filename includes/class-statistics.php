@@ -156,6 +156,11 @@ class SAMSAM80_TA_Statistics
             $options['target_language'] ?? 'en'
         );
 
+        $usageTotals = get_option('samsam80_ta_usage_totals', []);
+        if (!is_array($usageTotals)) {
+            $usageTotals = [];
+        }
+
         return [
             'translated'         => $this->getTranslatedPostsCount(
                 $sourceLanguage,
@@ -168,6 +173,9 @@ class SAMSAM80_TA_Statistics
             'last_activity'      => $this->getLastActivity(),
             'source_language'    => $sourceLanguage,
             'target_language'    => $targetLanguage,
+            'input_tokens'       => (int) ($usageTotals['input_tokens'] ?? 0),
+            'output_tokens'      => (int) ($usageTotals['output_tokens'] ?? 0),
+            'estimated_cost'     => (float) ($usageTotals['estimated_cost'] ?? 0),
         ];
     }
 }

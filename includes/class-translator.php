@@ -127,7 +127,14 @@ class SAMSAM80_TA_Translator
                 $translatedPostId = $this->posts->createTranslatedPost(
                     $sourcePostId,
                     $translation,
+                    $sourceLanguage,
                     $targetLanguage
+                );
+
+                $this->finalizeTranslationMetadata(
+                    $sourcePostId,
+                    $translatedPostId,
+                    $translation
                 );
 
                 echo esc_html__('Article source : ', 'samsam80-translation-assistant') . esc_html((string) $sourcePostId) . PHP_EOL;
@@ -230,9 +237,91 @@ class SAMSAM80_TA_Translator
 
             'slug' => $post->post_name,
 
-            'date' => $post->post_date
+            'date' => $post->post_date,
+
+            // SEO metadata supported by Yoast SEO and Rank Math.
+            'seo_title' => $this->getSeoMetaValue((int) $post->ID, [
+                '_yoast_wpseo_title',
+                'rank_math_title',
+            ]),
+
+            'seo_description' => $this->getSeoMetaValue((int) $post->ID, [
+                '_yoast_wpseo_metadesc',
+                'rank_math_description',
+            ]),
 
         ];
+    }
+
+    /**
+     * Returns the first non-empty SEO meta value from the supported keys.
+     */
+    private function getSeoMetaValue(int $postId, array $keys): string
+    {
+        foreach ($keys as $key) {
+            $value = get_post_meta($postId, $key, true);
+            if (is_string($value) && trim($value) !== '') {
+                return html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * Copies translated SEO metadata to the translated post and records
+     * OpenAI usage without changing existing plugin settings.
+     */
+    private function finalizeTranslationMetadata(int $sourcePostId, int $translatedPostId, array $translation): void
+    {
+        $seoMap = [
+            '_yoast_wpseo_title'    => 'seo_title',
+            '_yoast_wpseo_metadesc' => 'seo_description',
+            'rank_math_title'       => 'seo_title',
+            'rank_math_description' => 'seo_description',
+        ];
+
+        foreach ($seoMap as $metaKey => $translationKey) {
+            $sourceValue = get_post_meta($sourcePostId, $metaKey, true);
+            if (!is_string($sourceValue) || trim($sourceValue) === '') {
+                continue;
+            }
+
+            $translatedValue = $translation[$translationKey] ?? '';
+            if (is_string($translatedValue) && trim($translatedValue) !== '') {
+                update_post_meta($translatedPostId, $metaKey, wp_strip_all_tags($translatedValue));
+            }
+        }
+
+        $usage = isset($translation['usage']) && is_array($translation['usage'])
+            ? $translation['usage']
+            : [];
+
+        $inputTokens  = (int) ($usage['input_tokens'] ?? 0);
+        $outputTokens = (int) ($usage['output_tokens'] ?? 0);
+        $cachedTokens = (int) ($usage['input_tokens_details']['cached_tokens'] ?? 0);
+        $billableInput = max(0, $inputTokens - $cachedTokens);
+
+        // GPT-5 mini standard text pricing as of the 1.3.0 release.
+        $estimatedCost = (($billableInput * 0.25) + ($cachedTokens * 0.025) + ($outputTokens * 2.00)) / 1000000;
+
+        update_post_meta($translatedPostId, '_samsam80_ta_openai_usage', [
+            'input_tokens'   => $inputTokens,
+            'cached_tokens'  => $cachedTokens,
+            'output_tokens'  => $outputTokens,
+            'estimated_cost' => $estimatedCost,
+            'model'          => 'gpt-5-mini',
+        ]);
+
+        $totals = get_option('samsam80_ta_usage_totals', []);
+        if (!is_array($totals)) {
+            $totals = [];
+        }
+        $totals['input_tokens'] = (int) ($totals['input_tokens'] ?? 0) + $inputTokens;
+        $totals['cached_tokens'] = (int) ($totals['cached_tokens'] ?? 0) + $cachedTokens;
+        $totals['output_tokens'] = (int) ($totals['output_tokens'] ?? 0) + $outputTokens;
+        $totals['estimated_cost'] = (float) ($totals['estimated_cost'] ?? 0) + $estimatedCost;
+        update_option('samsam80_ta_usage_totals', $totals, false);
     }
 
     public function translateSinglePost(
@@ -321,13 +410,21 @@ class SAMSAM80_TA_Translator
         * Cette méthode crée l’article et copie :
         * WPML, image, catégories et liens internes.
         */
-        return $this->posts->createTranslatedPost(
+        $translatedPostId = $this->posts->createTranslatedPost(
             (int) $post->ID,
             $translation,
             $sourceLanguage,
             $targetLanguage,
             $translationStatus
         );
+
+        $this->finalizeTranslationMetadata(
+            (int) $post->ID,
+            $translatedPostId,
+            $translation
+        );
+
+        return $translatedPostId;
     }
 
 

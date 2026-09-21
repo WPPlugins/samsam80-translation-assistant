@@ -1,21 +1,21 @@
 === Translation Assistant with OpenAI and WPML ===
-Tags: translation, multilingual, wpml, artificial intelligence, openai
+Tags: wpml, ai translation, openai, multilingual, translation
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Translate WordPress posts with OpenAI and connect the translated posts to WPML.
+Translate WPML content with OpenAI: bulk AI translation, SEO metadata support, queue processing and API usage tracking.
 
 == Description ==
 
-Translation Assistant helps site administrators translate WordPress posts from one WPML language to another using the OpenAI API.
+SmartTranslate AI helps site administrators translate WordPress posts from one WPML language to another using the OpenAI API. It focuses on a simple workflow: connect OpenAI, choose your WPML languages, select content and translate.
 
 The plugin is designed for sites that already use WPML Multilingual CMS. You choose a source language, a target language, and the publication status of the translated post. Translation Assistant sends the content to OpenAI for translation, creates the translated WordPress post, and associates it with the original post in WPML.
 
-The WordPress.org edition supports manual bulk translation using the local translation queue. A separate Premium add-on can provide additional functionality such as scheduled automations. Premium code is not included in this WordPress.org plugin.
+The WordPress.org edition supports manual bulk translation using the local translation queue. It also translates supported Yoast SEO and Rank Math title/meta-description fields when they are present, and tracks OpenAI token usage with an estimated API cost. A separate Premium add-on can provide additional functionality such as scheduled automations. Premium code is not included in this WordPress.org plugin.
 
 = Requirements =
 
@@ -94,6 +94,11 @@ A separate Premium add-on can provide additional functionality such as scheduled
 3. Complete Translation History — Track successful translations, filter operations and review translated articles at a glance.
 
 == Changelog ==
+
+= 1.3.0 =
+* Added translation of supported Yoast SEO and Rank Math SEO title/meta-description fields when present.
+* Added OpenAI input/output token tracking and estimated API cost on the dashboard.
+* Improved the WordPress.org description and discovery terms while keeping the approved plugin name, existing settings and Freemius configuration unchanged.
 
 = 1.2.4 =
 * Fixed WordPress.org prefix compliance for localized admin JavaScript data.

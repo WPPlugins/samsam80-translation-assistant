@@ -8,6 +8,9 @@ $samsam80_ta_queue_count = (int) ($stats['queue'] ?? 0);
 $samsam80_ta_active_automations = (int) ($stats['active_automations'] ?? 0);
 $samsam80_ta_total_automations = (int) ($stats['automations'] ?? 0);
 $samsam80_ta_failed_count = (int) ($stats['failed'] ?? 0);
+$samsam80_ta_input_tokens = (int) ($stats['input_tokens'] ?? 0);
+$samsam80_ta_output_tokens = (int) ($stats['output_tokens'] ?? 0);
+$samsam80_ta_estimated_cost = (float) ($stats['estimated_cost'] ?? 0);
 
 $samsam80_ta_source_language = strtoupper(
     sanitize_key($stats['source_language'] ?? '')
@@ -254,6 +257,13 @@ $samsam80_ta_premium_upgrade_url = 'https://checkout.freemius.com/plugin/36889/p
 
         </div>
 
+    </section>
+
+    <section class="sta-usage-summary" style="margin:16px 0;padding:16px 20px;background:#fff;border:1px solid #dcdcde;border-radius:8px;">
+        <strong><?php echo esc_html__('OpenAI usage', 'samsam80-translation-assistant'); ?></strong>
+        <span style="margin-left:16px;"><span id="sta-input-tokens"><?php echo esc_html(number_format_i18n($samsam80_ta_input_tokens)); ?></span> <?php echo esc_html__('input tokens', 'samsam80-translation-assistant'); ?></span>
+        <span style="margin-left:16px;"><span id="sta-output-tokens"><?php echo esc_html(number_format_i18n($samsam80_ta_output_tokens)); ?></span> <?php echo esc_html__('output tokens', 'samsam80-translation-assistant'); ?></span>
+        <span style="margin-left:16px;"><span id="sta-estimated-cost"><?php echo esc_html(sprintf('$%.4f', $samsam80_ta_estimated_cost)); ?></span> <?php echo esc_html__('estimated API cost', 'samsam80-translation-assistant'); ?></span>
     </section>
 
     <section class="sta-statistics-grid">

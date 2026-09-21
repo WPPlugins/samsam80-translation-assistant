@@ -145,6 +145,8 @@ class SAMSAM80_TA_OpenAI
                 'excerpt' => $payload['excerpt'],
                 'content' => $payload['content'],
                 'slug'    => $payload['slug'],
+                'seo_title' => (string) ($payload['seo_title'] ?? ''),
+                'seo_description' => (string) ($payload['seo_description'] ?? ''),
             ],
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
         );
@@ -173,6 +175,8 @@ class SAMSAM80_TA_OpenAI
     - Ne transforme pas le contenu en Markdown.
     - Corrige uniquement les petites erreurs typographiques évidentes.
     - Génère un slug naturel dans la langue cible.
+    - Si seo_title ou seo_description ne sont pas vides, traduis-les naturellement pour le référencement.
+    - Si un champ SEO est vide, retourne une chaîne vide pour ce champ.
     - Le slug doit être en minuscules.
     - Le slug ne doit contenir ni accent, ni espace, ni caractère spécial.
     - Réponds uniquement avec les données demandées.',
@@ -234,6 +238,14 @@ class SAMSAM80_TA_OpenAI
                                 'type'        => 'string',
                                 'description' => 'Slug traduit en minuscules, sans accents ni espaces.',
                             ],
+                            'seo_title' => [
+                                'type'        => 'string',
+                                'description' => 'Titre SEO traduit, ou chaîne vide si absent.',
+                            ],
+                            'seo_description' => [
+                                'type'        => 'string',
+                                'description' => 'Meta description SEO traduite, ou chaîne vide si absente.',
+                            ],
                         ],
 
                         'required' => [
@@ -241,6 +253,8 @@ class SAMSAM80_TA_OpenAI
                             'excerpt',
                             'content',
                             'slug',
+                            'seo_title',
+                            'seo_description',
                         ],
 
                         'additionalProperties' => false,
@@ -409,6 +423,8 @@ class SAMSAM80_TA_OpenAI
             'excerpt',
             'content',
             'slug',
+            'seo_title',
+            'seo_description',
         ];
 
         foreach ($translatedFields as $field) {
@@ -454,6 +470,10 @@ class SAMSAM80_TA_OpenAI
             'content' => $translation['content'],
 
             'slug' => $translation['slug'],
+
+            'seo_title' => $translation['seo_title'],
+
+            'seo_description' => $translation['seo_description'],
 
             'date' => $payload['date'],
 

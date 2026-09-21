@@ -114,6 +114,15 @@ class SAMSAM80_TA_Dashboard
                 'failed' => (int) (
                     $stats['failed'] ?? 0
                 ),
+                'input_tokens' => (int) (
+                    $stats['input_tokens'] ?? 0
+                ),
+                'output_tokens' => (int) (
+                    $stats['output_tokens'] ?? 0
+                ),
+                'estimated_cost' => (float) (
+                    $stats['estimated_cost'] ?? 0
+                ),
                 'queue' => $queueItems,
             ]
         );
