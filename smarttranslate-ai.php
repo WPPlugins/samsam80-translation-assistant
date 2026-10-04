@@ -3,7 +3,7 @@
  * Plugin Name: Translation Assistant with OpenAI and WPML
  * Description: Automatically translate WordPress posts with OpenAI and connect translations to WPML.
  * Author: samsam80
- * Version: 1.3.0
+ * Version: 1.3.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -62,7 +62,7 @@ if (!defined('SAMSAM80_TA_PLUGIN_URL')) {
 }
 
 if (!defined('SAMSAM80_TA_VERSION')) {
-    define('SAMSAM80_TA_VERSION', '1.3.0');
+    define('SAMSAM80_TA_VERSION', '1.3.1');
 }
 
 if (!defined('SAMSAM80_TA_IMAGES_URL')) {
