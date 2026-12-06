@@ -3,12 +3,13 @@
  * Plugin Name: Translation Assistant with OpenAI and WPML
  * Description: Automatically translate WordPress posts with OpenAI and connect translations to WPML.
  * Author: samsam80
- * Version: 1.3.1
+ * Version: 1.4.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: samsam80-translation-assistant
+ * Domain Path: /languages
  */
 
 if (!defined('ABSPATH')) {
@@ -62,7 +63,7 @@ if (!defined('SAMSAM80_TA_PLUGIN_URL')) {
 }
 
 if (!defined('SAMSAM80_TA_VERSION')) {
-    define('SAMSAM80_TA_VERSION', '1.3.1');
+    define('SAMSAM80_TA_VERSION', '1.4.0');
 }
 
 if (!defined('SAMSAM80_TA_IMAGES_URL')) {
@@ -83,6 +84,11 @@ require_once SAMSAM80_TA_PLUGIN_PATH . 'includes/class-statistics.php';
 require_once SAMSAM80_TA_PLUGIN_PATH . 'admin/class-dashboard.php';
 require_once SAMSAM80_TA_PLUGIN_PATH . 'includes/class-history.php';
 require_once SAMSAM80_TA_PLUGIN_PATH . 'admin/class-history.php';
+
+add_action('init', static function (): void {
+    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Register the bundled French catalog for offline and manually installed copies.
+    load_plugin_textdomain('samsam80-translation-assistant', false, dirname(plugin_basename(__FILE__)) . '/languages');
+});
 
 register_activation_hook(__FILE__, ['SAMSAM80_TA_History', 'createTable']);
 

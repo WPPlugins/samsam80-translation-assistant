@@ -81,7 +81,7 @@ jQuery(function ($) {
             });
     });
 
-    $('#samsam80-ta-test-translation').on('click', function (event) {
+    $('#samsam80-ta-test-translation').on('click', async function (event) {
         event.preventDefault();
 
         const button = $(this);
@@ -120,81 +120,73 @@ jQuery(function ($) {
         const targetLanguage = $('#samsam80-ta-target-language').val() || 'en';
         const translationStatus = $('#samsam80-ta-translation-status').val() || 'draft';
 
-        $.post(samsam80Ta.ajaxurl, {
+        const extraTargets = $('.sta-extra-target:checked').map(function () {
+            return this.value;
+        }).get();
+        const targets = [...new Set([targetLanguage, ...extraTargets])];
+        const request = {
             action: 'samsam80_ta_test_translation',
             nonce: samsam80Ta.nonce,
             selection_mode: selectionMode,
             post_ids: postIds,
             limit: limit,
             source_language: sourceLanguage,
-            target_language: targetLanguage,
             translation_status: translationStatus
-        })
-            .done(function (response) {
-                const message = samsam80TaGetResponseMessage(
-                    response,
-                    samsam80Ta.i18n.ajaxError
-                );
+        };
 
-                queueResult.html(
-                    samsam80TaNotice(
-                        message,
-                        response.success ? 'success' : 'error'
-                    )
-                );
+        async function send(target, params) {
+            try {
+                return await $.post(samsam80Ta.ajaxurl, {
+                    ...request,
+                    ...params,
+                    target_language: target
+                });
+            } catch (xhr) {
+                return xhr.responseJSON || {success: false};
+            }
+        }
 
-                /*
-                 * The backend can return useful information such as
-                 * ignored_post_ids. Keep it in the console for developers
-                 * while showing the human-readable message in the UI.
-                 */
-                if (
-                    !response.success &&
-                    response.data &&
-                    Array.isArray(response.data.ignored_post_ids) &&
-                    response.data.ignored_post_ids.length
-                ) {
-                    console.warn(
-                        'Translation Assistant ignored post IDs:',
-                        response.data.ignored_post_ids
-                    );
-                }
-
-                if (response.success) {
-                    samsam80TaCheckTranslationStatus();
-                }
-            })
-            .fail(function (xhr) {
-                console.error(
-                    samsam80Ta.i18n.queueError,
-                    xhr.responseText
-                );
-
-                let message = samsam80Ta.i18n.ajaxError;
-
-                /*
-                 * WordPress may still return a JSON error body with a useful
-                 * message even when the HTTP status itself is an error.
-                 */
-                if (
-                    xhr.responseJSON &&
-                    xhr.responseJSON.data &&
-                    typeof xhr.responseJSON.data.message === 'string' &&
-                    xhr.responseJSON.data.message !== ''
-                ) {
-                    message = xhr.responseJSON.data.message;
-                }
-
-                queueResult.html(
-                    samsam80TaNotice(
-                        message,
-                        'error'
-                    )
-                );
-            })
-            .always(function () {
-                button.prop('disabled', false);
+        try {
+            const estimates = await Promise.all(targets.map(async function (target) {
+                return {target, response: await send(target, {preview: '1'})};
+            }));
+            const eligible = estimates.filter(item => item.response.success);
+            const skipped = estimates.filter(item => !item.response.success).map(function (item) {
+                return item.target + ': ' + samsam80TaGetResponseMessage(item.response, samsam80Ta.i18n.previewError);
             });
+            if (!eligible.length) {
+                queueResult.html(skipped.map(message => samsam80TaNotice(message, 'error')).join(''));
+                return;
+            }
+
+            const estimateLines = eligible.map(function (item) {
+                const data = item.response.data;
+                return item.target + ' · ' + data.model + ' · ' + data.post_ids.length + ' · ' +
+                    samsam80Ta.i18n.estimateInput + ': ' + data.input_tokens + ' · ' +
+                    samsam80Ta.i18n.estimateOutput + ': ' + data.output_tokens + ' · $' +
+                    Number(data.estimated_cost).toFixed(6);
+            });
+            if (!window.confirm([samsam80Ta.i18n.estimateConfirm, ...estimateLines, ...skipped].join('\n'))) {
+                queueResult.empty();
+                return;
+            }
+
+            const notices = skipped.map(message => samsam80TaNotice(message, 'warning'));
+            for (const item of eligible) {
+                const response = await send(item.target, {
+                    selection_mode: 'ids',
+                    post_ids: item.response.data.post_ids.join(',')
+                });
+                notices.push(samsam80TaNotice(
+                    item.target + ': ' + samsam80TaGetResponseMessage(response, samsam80Ta.i18n.ajaxError),
+                    response.success ? 'success' : 'error'
+                ));
+            }
+            queueResult.html(notices.join(''));
+            samsam80TaCheckTranslationStatus();
+        } finally {
+            button.prop('disabled', false);
+        }
     });
 
     function samsam80TaCheckTranslationStatus() {
@@ -271,12 +263,12 @@ jQuery(function ($) {
                             ? 'warning'
                             : 'success';
 
-                    result.html(
-                        samsam80TaNotice(
-                            data.message || '',
-                            noticeType
-                        )
-                    );
+                    const message = samsam80Ta.i18n.completed
+                        .replace('%1$d', Number(data.completed || 0))
+                        .replace('%2$d', Number(data.total || 0))
+                        .replace('%3$d', Number(data.failed || 0));
+
+                    result.html(samsam80TaNotice(message, noticeType));
 
                     return;
                 }

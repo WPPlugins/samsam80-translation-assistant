@@ -1,0 +1,1442 @@
+# Japanese translations for SmartTranslate AI.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the SmartTranslate AI
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartTranslate AI 1.1.2\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-08-12 12:36+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: includes/class-diagnostics.php:211
+msgid "%1$d active languages: %2$s."
+msgstr "有効な言語: %1$d 件（%2$s）。"
+
+#: includes/class-diagnostics.php:537
+msgid "%1$d automation(s), including %2$d active."
+msgstr "自動化: %1$d 件（うち有効 %2$d 件）。"
+
+#: admin/views/dashboard.php:397
+#, python-format
+msgid "%d total"
+msgstr "合計 %d 件"
+
+#: admin/views/diagnostics.php:600
+msgid ""
+"A failed result may prevent a plugin feature from working. A warning "
+"indicates a configuration point to review, while a skipped test has not been"
+" executed."
+msgstr "失敗した結果により、プラグインの機能が動作しない場合があります。警告は確認が必要な設定項目を示し、スキップされたテストは実行されていません。"
+
+#: admin/views/settings.php:198
+msgid "AI configuration"
+msgstr "AI設定"
+
+#: admin/views/dashboard.php:166
+msgid "API key configured"
+msgstr "APIキー設定済み"
+
+#: admin/views/dashboard.php:170
+msgid "API key missing"
+msgstr "APIキーがありません"
+
+#: admin/class-admin.php:276
+msgid "Accès refusé"
+msgstr "アクセスが拒否されました"
+
+#: admin/views/dashboard.php:415
+msgid "Active automations"
+msgstr "有効な自動化"
+
+#: admin/class-admin.php:136
+msgid "Ajout des articles à la file de traduction…"
+msgstr "投稿を翻訳キューに追加しています…"
+
+#: includes/class-diagnostics.php:599
+msgid "All active automations have a scheduled WP-Cron event."
+msgstr "すべての有効な自動化にWP-Cronイベントがスケジュールされています。"
+
+#: admin/views/history.php:410
+msgid "All executions"
+msgstr "すべての実行"
+
+#: admin/views/history.php:467
+msgid "All languages"
+msgstr "すべての言語"
+
+#: includes/class-diagnostics.php:701
+msgid "All required plugin files are present."
+msgstr "必要なプラグインファイルはすべて存在します。"
+
+#: admin/views/history.php:353
+msgid "All statuses"
+msgstr "すべてのステータス"
+
+#: admin/views/history.php:550
+msgid "Apply filters"
+msgstr "フィルターを適用"
+
+#: admin/views/history.php:511
+msgid "Article"
+msgstr "投稿"
+
+#: admin/class-dashboard.php:131 admin/views/dashboard.php:595
+#: admin/views/dashboard.php:799 admin/views/history.php:806
+#: admin/views/history.php:893
+#, python-format
+msgid "Article #%d"
+msgstr "投稿 #%d"
+
+#: includes/class-cron.php:309
+#, python-format
+msgid "Article #%d traduit avec succès."
+msgstr "投稿 #%d を正常に翻訳しました。"
+
+#: admin/views/settings.php:755
+msgid "Article IDs"
+msgstr "投稿ID"
+
+#: admin/views/settings.php:625
+msgid "Article selection"
+msgstr "投稿の選択"
+
+#: includes/class-translator.php:130
+msgid "Article source : "
+msgstr "元の投稿: "
+
+#: admin/views/settings.php:936
+msgid ""
+"Articles are added to the WP-Cron queue and translated one by one in the "
+"background."
+msgstr "投稿はWP-Cronキューに追加され、バックグラウンドで1件ずつ翻訳されます。"
+
+#: admin/views/dashboard.php:376
+msgid "Articles currently waiting in the translation queue."
+msgstr "現在、翻訳キューで待機中の投稿です。"
+
+#: admin/views/dashboard.php:494
+msgid "Articles currently waiting to be translated."
+msgstr "現在、翻訳待ちの投稿です。"
+
+#: admin/views/settings.php:792
+msgid "Articles per batch"
+msgstr "1バッチあたりの投稿数"
+
+#: includes/class-diagnostics.php:190
+msgid "At least two active WPML languages are required."
+msgstr "有効なWPML言語が2つ以上必要です。"
+
+#: admin/class-admin.php:511
+msgid "Aucun ID d’article valide n’a été saisi."
+msgstr "有効な投稿IDが入力されていません。"
+
+#: admin/class-admin.php:663
+msgid "Aucun article n’a été ajouté. "
+msgstr "投稿は追加されませんでした。 "
+
+#: admin/class-admin.php:641
+msgid "Aucun article valide n’a été sélectionné."
+msgstr "有効な投稿が選択されていません。"
+
+#: admin/class-admin.php:606
+msgid "Aucun article à traduire n’a été trouvé."
+msgstr "翻訳する投稿が見つかりませんでした。"
+
+#: admin/class-admin.php:586
+msgid "Aucun des articles saisis ne peut être traduit. "
+msgstr "入力された投稿はいずれも翻訳できません。 "
+
+#: includes/class-statistics.php:145
+msgid "Aucune traduction enregistrée."
+msgstr "翻訳履歴はありません。"
+
+#: admin/views/dashboard.php:839 admin/views/history.php:440
+#: admin/views/history.php:994
+msgid "Automatic"
+msgstr "自動"
+
+#: admin/views/history.php:215
+msgid "Automatic / Manual"
+msgstr "自動 / 手動"
+
+#: admin/views/settings.php:677
+msgid "Automatic selection"
+msgstr "自動選択"
+
+#: admin/views/dashboard.php:921
+msgid "Automatically translate new articles on a schedule."
+msgstr "新しい投稿をスケジュールに従って自動翻訳します。"
+
+#: admin/views/history.php:1037
+msgid "Automation"
+msgstr "自動化"
+
+#: includes/class-diagnostics.php:583 includes/class-diagnostics.php:597
+msgid "Automation WP-Cron"
+msgstr "自動化 WP-Cron"
+
+#: includes/class-diagnostics.php:486 includes/class-diagnostics.php:518
+#: includes/class-diagnostics.php:534
+msgid "Automations"
+msgstr "自動化"
+
+#: admin/views/dashboard.php:118
+msgid "Available with SmartTranslate AI Premium"
+msgstr "SmartTranslate AI Premiumで利用できます"
+
+#: admin/views/diagnostics.php:116
+msgid "Back to dashboard"
+msgstr "ダッシュボードに戻る"
+
+#: admin/views/settings.php:1058
+msgid "Before you start"
+msgstr "開始前の確認"
+
+#: admin/views/settings.php:1068
+msgid "Check that WPML is active and configured."
+msgstr "WPMLが有効で正しく設定されていることを確認してください。"
+
+#: admin/views/diagnostics.php:95
+msgid "Check the technical configuration and the main components of the plugin."
+msgstr "プラグインの技術設定と主要コンポーネントを確認します。"
+
+#: admin/views/settings.php:634
+msgid "Choose how SmartTranslate AI selects articles to translate."
+msgstr "SmartTranslate AIが翻訳対象の投稿を選択する方法を指定します。"
+
+#: admin/views/settings.php:326
+msgid "Choose the model used to generate translations."
+msgstr "翻訳の生成に使用するモデルを選択します。"
+
+#: admin/views/settings.php:397
+msgid "Choose the translation direction and the status of the generated articles."
+msgstr "翻訳方向と生成される投稿のステータスを選択します。"
+
+#: admin/views/settings.php:531
+msgid ""
+"Choose whether translated articles are published immediately or saved for "
+"review."
+msgstr "翻訳した投稿をすぐに公開するか、確認用に保存するかを選択します。"
+
+#: admin/views/history.php:652
+msgid "Clear filters"
+msgstr "フィルターをクリア"
+
+#: includes/class-diagnostics.php:287
+msgid "Configuration is valid: %1$s → %2$s, model %3$s."
+msgstr "設定は有効です: %1$s → %2$s、モデル %3$s。"
+
+#: admin/views/settings.php:121
+msgid "Configure and launch AI-powered translations for your WordPress articles."
+msgstr "WordPress投稿向けのAI翻訳を設定して開始します。"
+
+#: admin/views/settings.php:207
+msgid "Configure the OpenAI connection used to translate your articles."
+msgstr "投稿の翻訳に使用するOpenAI接続を設定します。"
+
+#: admin/views/settings.php:154
+msgid "Connection to OpenAI successful."
+msgstr "OpenAIへの接続に成功しました。"
+
+#: admin/class-admin.php:183
+msgid "Connexion réussie."
+msgstr "接続に成功しました。"
+
+#: admin/views/dashboard.php:1029
+msgid "Create an automation to translate articles on a schedule."
+msgstr "投稿をスケジュールに従って翻訳する自動化を作成します。"
+
+#: admin/views/dashboard.php:1045
+msgid "Create automation"
+msgstr "自動化を作成"
+
+#: includes/class-diagnostics.php:649
+msgid "Current status: %1$s. Completed: %2$d. Failed: %3$d."
+msgstr "現在のステータス: %1$s。完了: %2$d。失敗: %3$d。"
+
+#: admin/class-admin.php:227 admin/class-admin.php:228
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+#: admin/views/settings.php:819
+msgid "Decrease"
+msgstr "減らす"
+
+#: admin/views/diagnostics.php:438
+msgid "Detailed status of each requirement and plugin component."
+msgstr "各要件とプラグインコンポーネントの詳細な状態です。"
+
+#: admin/views/dashboard.php:198
+msgid "Detected and active"
+msgstr "検出済み・有効"
+
+#: admin/views/diagnostics.php:429
+msgid "Diagnostic results"
+msgstr "診断結果"
+
+#: admin/class-admin.php:255 admin/views/diagnostics.php:86
+msgid "Diagnostics"
+msgstr "診断"
+
+#: admin/views/settings.php:948
+msgid "Direction"
+msgstr "方向"
+
+#: admin/views/settings.php:553 admin/views/settings.php:1014
+msgid "Draft"
+msgstr "下書き"
+
+#: admin/views/settings.php:596
+msgid "Draft is recommended for your first translations."
+msgstr "最初の翻訳では「下書き」を推奨します。"
+
+#: admin/views/dashboard.php:647 admin/views/dashboard.php:884
+#: admin/views/history.php:921
+msgid "Edit"
+msgstr "編集"
+
+#: includes/class-openai.php:280
+msgid "Erreur de connexion à OpenAI : "
+msgstr "OpenAI接続エラー: "
+
+#: includes/class-openai.php:77
+msgid "Erreur inconnue"
+msgstr "不明なエラー"
+
+#: includes/class-openai.php:304
+msgid "Erreur inconnue renvoyée par OpenAI."
+msgstr "OpenAIから不明なエラーが返されました。"
+
+#: admin/class-admin.php:137
+msgid "Erreur lors de l’ajout à la file :"
+msgstr "キューへの追加中にエラーが発生しました:"
+
+#: admin/class-admin.php:134
+msgid "Erreur lors du test de connexion :"
+msgstr "接続テストエラー:"
+
+#: admin/views/history.php:397
+msgid "Execution"
+msgstr "実行"
+
+#: admin/views/diagnostics.php:18 admin/views/diagnostics.php:318
+#: admin/views/history.php:186 admin/views/history.php:383
+#: admin/views/history.php:1020
+msgid "Failed"
+msgstr "失敗"
+
+#: admin/views/dashboard.php:458
+msgid "Failures"
+msgstr "失敗数"
+
+#: admin/views/history.php:285
+msgid "Filter history"
+msgstr "履歴を絞り込む"
+
+#: admin/views/history.php:311
+msgid "Filters active"
+msgstr "フィルター適用中"
+
+#: admin/views/settings.php:860
+msgid ""
+"Free version: one article per batch. Upgrade to Pro to unlock bulk "
+"translations."
+msgstr "無料版では1バッチにつき1件です。一括翻訳を利用するにはProへアップグレードしてください。"
+
+#: admin/views/settings.php:360
+msgid "GPT-5 Mini is generally faster and less expensive."
+msgstr "GPT-5 Miniは一般的に高速で低コストです。"
+
+#: admin/class-history.php:18
+msgid "Historique"
+msgstr "履歴"
+
+#: admin/class-history.php:17
+msgid "Historique des traductions"
+msgstr "翻訳履歴"
+
+#: admin/class-admin.php:246
+msgid "History"
+msgstr "履歴"
+
+#: includes/class-diagnostics.php:309 includes/class-diagnostics.php:327
+#: includes/class-diagnostics.php:345
+msgid "History table"
+msgstr "履歴テーブル"
+
+#: admin/class-admin.php:664
+msgid "Ils sont peut-être déjà présents dans la file."
+msgstr "すでにキューに入っている可能性があります。"
+
+#: includes/class-openai.php:153
+msgid "Impossible de convertir l’article en JSON."
+msgstr "投稿をJSONに変換できませんでした。"
+
+#: includes/class-posts.php:420
+#, python-format
+msgid "Impossible de copier l’image mise en avant #%d."
+msgstr "アイキャッチ画像 #%d をコピーできませんでした。"
+
+#: includes/class-posts.php:343
+msgid "Impossible de créer l’article traduit : "
+msgstr "翻訳済み投稿を作成できませんでした: "
+
+#: includes/class-posts.php:192
+#, python-format
+msgid "Impossible de récupérer le groupe de traduction WPML de l’article #%d."
+msgstr "投稿 #%d のWPML翻訳グループを取得できませんでした。"
+
+#: admin/class-admin.php:138
+msgid "Impossible de récupérer l’état des traductions."
+msgstr "翻訳ステータスを取得できませんでした。"
+
+#: admin/views/settings.php:846
+msgid "Increase"
+msgstr "増やす"
+
+#: includes/class-openai.php:315
+msgid "La clé API OpenAI est invalide ou a expiré."
+msgstr "OpenAI APIキーが無効または期限切れです。"
+
+#: includes/class-openai.php:110
+msgid "La clé API OpenAI n’est pas configurée."
+msgstr "OpenAI APIキーが設定されていません。"
+
+#: admin/class-admin.php:427 admin/class-admin.php:773
+msgid "La langue source et la langue cible doivent être différentes."
+msgstr "元の言語と翻訳先言語は異なる必要があります。"
+
+#: admin/class-admin.php:421 includes/class-cron.php:42
+msgid "La langue source ou la langue cible est invalide."
+msgstr "元の言語または翻訳先言語が無効です。"
+
+#: includes/class-openai.php:310
+msgid "La requête envoyée à OpenAI est invalide."
+msgstr "OpenAIへ送信したリクエストが無効です。"
+
+#: includes/class-openai.php:353
+msgid "La réponse renvoyée par OpenAI n'est pas un JSON valide."
+msgstr "OpenAIから返された応答は有効なJSONではありません。"
+
+#: includes/class-openai.php:402
+msgid "La traduction retournée par OpenAI n’est pas un JSON valide."
+msgstr "OpenAIから返された翻訳は有効なJSONではありません。"
+
+#: admin/views/settings.php:388
+msgid "Languages and publication"
+msgstr "言語と公開設定"
+
+#: admin/views/dashboard.php:443
+msgid "Last batch"
+msgstr "前回のバッチ"
+
+#: admin/views/dashboard.php:675
+msgid "Latest translations"
+msgstr "最新の翻訳"
+
+#: admin/views/settings.php:927
+msgid "Launch translations"
+msgstr "翻訳を開始"
+
+#: includes/class-openai.php:130
+#, python-format
+msgid "Le champ \"%s\" est absent du payload."
+msgstr "ペイロードに「%s」フィールドがありません。"
+
+#: includes/class-openai.php:325
+msgid "Le modèle OpenAI demandé est introuvable."
+msgstr "指定されたOpenAIモデルが見つかりませんでした。"
+
+#: includes/class-translator.php:95 includes/class-translator.php:305
+#, python-format
+msgid "Le titre traduit de l’article #%d est vide."
+msgstr "投稿 #%d の翻訳タイトルが空です。"
+
+#: includes/class-posts.php:259
+msgid "Le titre traduit est vide."
+msgstr "翻訳タイトルが空です。"
+
+#: includes/class-posts.php:580
+#, python-format
+msgid "Le type de l’article source #%d est introuvable."
+msgstr "元の投稿 #%d の投稿タイプが見つかりませんでした。"
+
+#: includes/class-posts.php:589
+#, python-format
+msgid "Le type de l’article traduit #%d est introuvable."
+msgstr "翻訳済み投稿 #%d の投稿タイプが見つかりませんでした。"
+
+#: admin/class-admin.php:587
+msgid "Les IDs sont invalides, les articles ne sont pas "
+msgstr "IDが無効か、投稿が "
+
+#: includes/class-posts.php:628
+#, python-format
+msgid "Les informations WPML de l’article source #%d sont introuvables."
+msgstr "元の投稿 #%d のWPML情報が見つかりませんでした。"
+
+#: includes/class-cron.php:248
+#, python-format
+msgid "Les langues de l’article #%d sont invalides."
+msgstr "投稿 #%d の言語情報が無効です。"
+
+#: includes/class-openai.php:337
+msgid ""
+"Les serveurs OpenAI sont momentanément indisponibles. Veuillez réessayer "
+"dans quelques minutes."
+msgstr "OpenAIサーバーは一時的に利用できません。数分後にもう一度お試しください。"
+
+#: includes/class-cron.php:259 includes/class-posts.php:169
+#, python-format
+msgid "L’article #%d est introuvable."
+msgstr "投稿 #%d が見つかりませんでした。"
+
+#: includes/class-posts.php:239
+#, python-format
+msgid "L’article source #%d est introuvable."
+msgstr "元の投稿 #%d が見つかりませんでした。"
+
+#: includes/class-translator.php:253
+msgid "L’article source transmis est invalide."
+msgstr "指定された元の投稿が無効です。"
+
+#: includes/class-cron.php:241
+msgid "L’identifiant de l’article dans la file est invalide."
+msgstr "キュー内の投稿IDが無効です。"
+
+#: admin/views/dashboard.php:1001
+msgid "Manage"
+msgstr "管理"
+
+#: admin/views/dashboard.php:63
+msgid "Manage your AI-powered article translations and automations."
+msgstr "AIによる投稿翻訳と自動化を管理します。"
+
+#: admin/views/dashboard.php:843 admin/views/history.php:425
+#: admin/views/history.php:998
+msgid "Manual"
+msgstr "手動"
+
+#: admin/views/settings.php:969
+msgid "Maximum"
+msgstr "最大"
+
+#: admin/views/settings.php:801
+msgid "Maximum number of articles added to the translation queue."
+msgstr "翻訳キューに追加する投稿の最大数です。"
+
+#: includes/class-diagnostics.php:688
+#, python-format
+msgid "Missing files: %s."
+msgstr "不足しているファイル: %s。"
+
+#: includes/class-diagnostics.php:258
+#, python-format
+msgid "Missing settings: %s."
+msgstr "不足している設定: %s。"
+
+#: admin/views/history.php:294
+msgid "Narrow the results by status, execution type, language or article."
+msgstr "ステータス、実行方法、言語、投稿で結果を絞り込みます。"
+
+#: admin/views/dashboard.php:106
+msgid "New automation"
+msgstr "新しい自動化"
+
+#: admin/views/dashboard.php:127
+msgid "New automation — Premium"
+msgstr "新しい自動化 — Premium"
+
+#: admin/views/dashboard.php:984
+msgid "Next scheduled translation jobs."
+msgstr "次回予定されている翻訳ジョブです。"
+
+#: includes/class-diagnostics.php:586
+#, python-format
+msgid "No WP-Cron event was found for: %s."
+msgstr "次の項目に対するWP-Cronイベントが見つかりません: %s。"
+
+#: admin/views/dashboard.php:537
+msgid "No articles are currently waiting for translation."
+msgstr "現在、翻訳待ちの投稿はありません。"
+
+#: admin/views/dashboard.php:1020
+msgid "No automation scheduled"
+msgstr "自動化はスケジュールされていません"
+
+#: admin/views/diagnostics.php:193
+msgid "No blocking issue was detected during the latest diagnostics."
+msgstr "最新の診断では処理を妨げる問題は検出されませんでした。"
+
+#: admin/views/diagnostics.php:476
+msgid "No diagnostic result"
+msgstr "診断結果はありません"
+
+#: admin/views/dashboard.php:237
+msgid "No recent failures"
+msgstr "最近の失敗はありません"
+
+#: admin/views/history.php:631
+msgid "No results found"
+msgstr "結果が見つかりません"
+
+#: admin/views/history.php:640
+msgid "No translation operation matches the selected filters."
+msgstr "選択したフィルターに一致する翻訳処理はありません。"
+
+#: admin/views/dashboard.php:720
+msgid "No translations yet"
+msgstr "翻訳はまだありません"
+
+#: admin/views/diagnostics.php:22
+msgid "Not tested"
+msgstr "未テスト"
+
+#: admin/views/dashboard.php:267
+msgid "Open diagnostics"
+msgstr "診断を開く"
+
+#: admin/views/dashboard.php:155
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#: admin/views/settings.php:235 includes/class-diagnostics.php:237
+msgid "OpenAI API key"
+msgstr "OpenAI APIキー"
+
+#: includes/class-openai.php:377
+msgid "OpenAI a refusé la traduction : "
+msgstr "OpenAIが翻訳を拒否しました: "
+
+#: includes/class-diagnostics.php:40 includes/class-diagnostics.php:713
+#: includes/class-diagnostics.php:726 includes/class-diagnostics.php:734
+#: includes/class-diagnostics.php:742
+msgid "OpenAI connection"
+msgstr "OpenAI接続"
+
+#: admin/views/settings.php:317 includes/class-diagnostics.php:241
+msgid "OpenAI model"
+msgstr "OpenAIモデル"
+
+#: includes/class-translator.php:77 includes/class-translator.php:287
+#, python-format
+msgid "OpenAI n’a pas renvoyé une traduction valide pour l’article #%d."
+msgstr "OpenAIは投稿 #%d に対して有効な翻訳を返しませんでした。"
+
+#: includes/class-openai.php:394
+msgid "OpenAI n’a retourné aucun texte traduit."
+msgstr "OpenAIは翻訳テキストを返しませんでした。"
+
+#: includes/class-diagnostics.php:119
+msgid "PHP %1$s is installed. PHP %2$s or later is required."
+msgstr "PHP %1$s がインストールされています。PHP %2$s 以降が必要です。"
+
+#: includes/class-diagnostics.php:134
+#, python-format
+msgid "PHP %s is installed."
+msgstr "PHP %s がインストールされています。"
+
+#: includes/class-diagnostics.php:116 includes/class-diagnostics.php:131
+msgid "PHP version"
+msgstr "PHPバージョン"
+
+#: admin/views/history.php:610
+msgid "Page %1$d of %2$d"
+msgstr "%1$d / %2$d ページ"
+
+#: admin/views/diagnostics.php:10 admin/views/diagnostics.php:268
+msgid "Passed"
+msgstr "合格"
+
+#: admin/views/dashboard.php:367 admin/views/dashboard.php:629
+msgid "Pending"
+msgstr "保留中"
+
+#: admin/views/dashboard.php:467
+msgid "Permanent failures detected during the latest processing."
+msgstr "最新の処理で恒久的な失敗が検出されました。"
+
+#: admin/class-admin.php:254
+msgid "Plugin diagnostics"
+msgstr "プラグイン診断"
+
+#: includes/class-diagnostics.php:685 includes/class-diagnostics.php:699
+msgid "Plugin files"
+msgstr "プラグインファイル"
+
+#: includes/class-diagnostics.php:228 includes/class-diagnostics.php:255
+#: includes/class-diagnostics.php:273 includes/class-diagnostics.php:284
+msgid "Plugin settings"
+msgstr "プラグイン設定"
+
+#: admin/views/dashboard.php:931
+msgid "Premium"
+msgstr "Premium"
+
+#: admin/views/dashboard.php:949
+msgid "Premium feature"
+msgstr "Premium機能"
+
+#: admin/views/dashboard.php:339
+msgid "Processing"
+msgstr "処理中"
+
+#: admin/views/settings.php:996
+msgid "Publication"
+msgstr "公開設定"
+
+#: admin/views/settings.php:568 admin/views/settings.php:1007
+msgid "Published"
+msgstr "公開済み"
+
+#: includes/class-diagnostics.php:423 includes/class-diagnostics.php:441
+#: includes/class-diagnostics.php:453 includes/class-diagnostics.php:470
+msgid "Queue WP-Cron"
+msgstr "キュー WP-Cron"
+
+#: admin/views/dashboard.php:350 admin/views/dashboard.php:528
+msgid "Queue empty"
+msgstr "キューは空です"
+
+#: admin/views/dashboard.php:684
+msgid "Recently translated WordPress articles."
+msgstr "最近翻訳されたWordPress投稿です。"
+
+#: admin/views/settings.php:219
+msgid "Required"
+msgstr "必須"
+
+#: admin/views/dashboard.php:202
+msgid "Required plugin missing"
+msgstr "必要なプラグインがありません"
+
+#: admin/views/history.php:562
+msgid "Reset"
+msgstr "リセット"
+
+#: admin/views/history.php:87
+msgid "Review completed translations, filter results and quickly find an article."
+msgstr "完了した翻訳を確認し、結果を絞り込み、投稿をすばやく検索します。"
+
+#: admin/views/settings.php:1095
+msgid "Review translated articles before publishing."
+msgstr "翻訳した投稿を公開前に確認します。"
+
+#: admin/views/diagnostics.php:616
+msgid "Review translation settings"
+msgstr "翻訳設定を確認"
+
+#: admin/views/diagnostics.php:350
+msgid ""
+"Run all non-destructive technical checks again. The OpenAI connection test "
+"is optional."
+msgstr "非破壊の技術チェックをすべて再実行します。OpenAI接続テストは任意です。"
+
+#: admin/views/diagnostics.php:341 admin/views/diagnostics.php:411
+msgid "Run diagnostics"
+msgstr "診断を実行"
+
+#: admin/views/diagnostics.php:485
+msgid "Run the diagnostics to check the plugin configuration."
+msgstr "診断を実行してプラグイン設定を確認します。"
+
+#: admin/views/settings.php:1010
+msgid "Same as source"
+msgstr "元と同じ"
+
+#: admin/views/settings.php:583
+msgid "Same status as source article"
+msgstr "元の投稿と同じステータス"
+
+#: admin/views/settings.php:900
+msgid "Save settings"
+msgstr "設定を保存"
+
+#: admin/views/settings.php:881
+msgid "Save your configuration"
+msgstr "設定内容を保存"
+
+#: admin/views/dashboard.php:912
+msgid "Scheduled automations"
+msgstr "スケジュールされた自動化"
+
+#: admin/views/dashboard.php:958
+msgid "Scheduled automations are available with SmartTranslate AI Premium."
+msgstr "スケジュール自動化はSmartTranslate AI Premiumで利用できます。"
+
+#: admin/views/dashboard.php:424
+msgid "Scheduled translation rules currently enabled."
+msgstr "現在有効なスケジュール翻訳ルールです。"
+
+#: admin/views/history.php:530
+msgid "Search by title or article ID"
+msgstr "タイトルまたは投稿IDで検索"
+
+#: admin/views/settings.php:723
+msgid "Select by article IDs"
+msgstr "投稿IDで選択"
+
+#: admin/views/settings.php:686
+msgid "Select the next untranslated WordPress articles automatically."
+msgstr "未翻訳のWordPress投稿を次から自動的に選択します。"
+
+#: admin/views/settings.php:276
+msgid "Show or hide the API key"
+msgstr "APIキーを表示または非表示"
+
+#: admin/views/history.php:238
+msgid "Showing your 10 most recent translations"
+msgstr "最新10件の翻訳を表示しています"
+
+#: admin/class-admin.php:214 admin/class-admin.php:215
+#: admin/views/dashboard.php:54 admin/views/diagnostics.php:76
+#: admin/views/settings.php:102
+msgid "SmartTranslate AI"
+msgstr "SmartTranslate AI"
+
+#: admin/views/diagnostics.php:148
+msgid "Some checks require your attention"
+msgstr "確認が必要な項目があります"
+
+#: admin/views/history.php:786
+msgid "Source article"
+msgstr "元の投稿"
+
+#: admin/views/history.php:828
+msgid "Source article deleted"
+msgstr "元の投稿は削除されました"
+
+#: admin/views/settings.php:417
+msgid "Source language"
+msgstr "元の言語"
+
+#: admin/views/dashboard.php:86 admin/views/history.php:108
+#: admin/views/settings.php:1031
+msgid "Start translations"
+msgstr "翻訳を開始"
+
+#: admin/views/history.php:340
+msgid "Status"
+msgstr "ステータス"
+
+#: admin/views/history.php:161 admin/views/history.php:368
+#: admin/views/history.php:1016
+msgid "Successful"
+msgstr "成功"
+
+#: admin/views/dashboard.php:226
+msgid "System status"
+msgstr "システム状態"
+
+#: admin/views/history.php:454 admin/views/settings.php:470
+msgid "Target language"
+msgstr "翻訳先言語"
+
+#: admin/views/settings.php:297
+msgid "Test connection"
+msgstr "接続をテスト"
+
+#: admin/class-admin.php:133
+msgid "Test en cours…"
+msgstr "テスト中…"
+
+#: admin/views/diagnostics.php:384
+msgid "Test the OpenAI connection"
+msgstr "OpenAI接続をテスト"
+
+#: admin/views/settings.php:1077
+msgid "Test your OpenAI connection."
+msgstr "OpenAI接続をテストしてください。"
+
+#: includes/class-diagnostics.php:736
+msgid "The OpenAI connection is working."
+msgstr "OpenAI接続は正常です。"
+
+#: includes/class-diagnostics.php:715
+msgid "The OpenAI service is unavailable."
+msgstr "OpenAIサービスは利用できません。"
+
+#: includes/class-diagnostics.php:42
+msgid "The OpenAI test was not run. Enable the external connection test to check it."
+msgstr "OpenAIテストは実行されていません。確認するには外部接続テストを有効にしてください。"
+
+#: includes/class-diagnostics.php:488
+msgid "The automations option is invalid."
+msgstr "自動化オプションが無効です。"
+
+#: includes/class-diagnostics.php:330
+#, python-format
+msgid "The database table %s does not exist."
+msgstr "データベーステーブル %s が存在しません。"
+
+#: includes/class-diagnostics.php:311
+msgid "The history service is unavailable."
+msgstr "履歴サービスを利用できません。"
+
+#: includes/class-diagnostics.php:456
+#, python-format
+msgid "The next queue execution is scheduled for %s."
+msgstr "次回のキュー実行は %s に予定されています。"
+
+#: admin/views/diagnostics.php:158
+msgid "The plugin configuration looks healthy"
+msgstr "プラグイン設定は正常です"
+
+#: admin/views/diagnostics.php:153
+msgid "The plugin is working with warnings"
+msgstr "プラグインは警告付きで動作しています"
+
+#: includes/class-diagnostics.php:230
+msgid "The plugin settings are invalid."
+msgstr "プラグイン設定が無効です。"
+
+#: includes/class-diagnostics.php:443
+msgid "The queue contains articles, but no processing event is scheduled."
+msgstr "キューに投稿がありますが、処理イベントがスケジュールされていません。"
+
+#: includes/class-diagnostics.php:275
+msgid "The source and target languages are identical."
+msgstr "元の言語と翻訳先言語が同じです。"
+
+#: includes/class-diagnostics.php:472
+msgid "The translation queue is empty. No processing event is required."
+msgstr "翻訳キューは空です。処理イベントは不要です。"
+
+#: includes/class-diagnostics.php:368
+msgid "The translation queue is invalid."
+msgstr "翻訳キューが無効です。"
+
+#: includes/class-diagnostics.php:615
+msgid "The translation status is invalid."
+msgstr "翻訳ステータスが無効です。"
+
+#: admin/views/settings.php:890
+msgid "These settings will be used for manual translation launches."
+msgstr "これらの設定は手動翻訳の開始時に使用されます。"
+
+#: admin/views/diagnostics.php:393
+msgid "This sends a small external request to OpenAI."
+msgstr "OpenAIへ小さな外部リクエストを送信します。"
+
+#: admin/views/history.php:136
+msgid "Total operations"
+msgstr "総処理数"
+
+#: admin/views/diagnostics.php:243
+msgid "Total tests"
+msgstr "総テスト数"
+
+#: admin/class-admin.php:139
+msgid ""
+"Traduction en cours : %1$d article(s) traduit(s) sur %2$d. Article(s) "
+"restant(s) : %3$d. Échec(s) : %4$d."
+msgstr "翻訳中: %2$d 件中 %1$d 件を翻訳済み。残り: %3$d 件。失敗: %4$d 件。"
+
+#: admin/views/settings.php:732
+msgid "Translate only the articles whose WordPress IDs you provide."
+msgstr "指定したWordPress投稿IDのみを翻訳します。"
+
+#: admin/views/history.php:873
+msgid "Translated article"
+msgstr "翻訳済み投稿"
+
+#: admin/views/history.php:961
+msgid "Translated article deleted"
+msgstr "翻訳済み投稿は削除されました"
+
+#: admin/views/dashboard.php:309
+msgid "Translated articles"
+msgstr "翻訳済み投稿"
+
+#: admin/class-admin.php:236 admin/class-admin.php:237
+#: admin/views/settings.php:112
+msgid "Translation"
+msgstr "翻訳"
+
+#: admin/class-admin.php:245 admin/views/history.php:78
+msgid "Translation history"
+msgstr "翻訳履歴"
+
+#: admin/views/history.php:1121
+msgid "Translation history pagination"
+msgstr "翻訳履歴のページ送り"
+
+#: admin/views/history.php:582
+msgid "Translation operations"
+msgstr "翻訳処理"
+
+#: admin/views/dashboard.php:485 includes/class-diagnostics.php:366
+#: includes/class-diagnostics.php:388 includes/class-diagnostics.php:404
+msgid "Translation queue"
+msgstr "翻訳キュー"
+
+#: admin/views/settings.php:522 includes/class-diagnostics.php:613
+#: includes/class-diagnostics.php:632 includes/class-diagnostics.php:646
+msgid "Translation status"
+msgstr "翻訳ステータス"
+
+#: admin/views/dashboard.php:318
+msgid "Translations successfully created by the plugin."
+msgstr "プラグインによって翻訳が正常に作成されました。"
+
+#: admin/views/diagnostics.php:591
+msgid "Understanding the results"
+msgstr "結果の見方"
+
+#: admin/class-admin.php:135
+msgid "Une erreur AJAX est survenue."
+msgstr "AJAXエラーが発生しました。"
+
+#: includes/class-diagnostics.php:635
+#, python-format
+msgid "Unknown translation status: %s."
+msgstr "不明な翻訳ステータス: %s。"
+
+#: admin/views/dashboard.php:1099
+msgid "Unnamed automation"
+msgstr "名前のない自動化"
+
+#: admin/views/dashboard.php:975
+msgid "Upcoming automations"
+msgstr "今後の自動化"
+
+#: admin/views/history.php:267
+msgid "Upgrade to Premium"
+msgstr "Premiumへアップグレード"
+
+#: admin/views/history.php:247
+msgid ""
+"Upgrade to SmartTranslate AI Premium to access your complete translation "
+"history."
+msgstr "完全な翻訳履歴にアクセスするにはSmartTranslate AI Premiumへアップグレードしてください。"
+
+#: admin/views/settings.php:1086
+msgid "Use Draft status for your first tests."
+msgstr "最初のテストでは「下書き」を使用してください。"
+
+#: admin/views/history.php:940
+msgid "View"
+msgstr "表示"
+
+#: admin/views/dashboard.php:701
+msgid "View all"
+msgstr "すべて表示"
+
+#: admin/views/history.php:1059
+msgid "View error details"
+msgstr "エラー詳細を表示"
+
+#: admin/views/settings.php:140
+msgid "View translation history"
+msgstr "翻訳履歴を表示"
+
+#: includes/class-openai.php:320
+msgid "Votre compte OpenAI n'est pas autorisé à utiliser cette fonctionnalité."
+msgstr "お使いのOpenAIアカウントにはこの機能を使用する権限がありません。"
+
+#: includes/class-openai.php:330
+msgid ""
+"Votre quota OpenAI est épuisé ou la limite de requêtes a été atteinte. "
+"Vérifiez votre facturation OpenAI."
+msgstr "OpenAIのクォータを使い切ったか、リクエスト上限に達しました。OpenAIの請求設定を確認してください。"
+
+#: admin/class-admin.php:343 admin/class-admin.php:731
+#: admin/class-dashboard.php:21 admin/class-history.php:29
+msgid "Vous n’avez pas les droits nécessaires."
+msgstr "必要な権限がありません。"
+
+#: includes/class-diagnostics.php:145 includes/class-diagnostics.php:154
+#: includes/class-diagnostics.php:165
+msgid "WPML"
+msgstr "WPML"
+
+#: includes/class-diagnostics.php:168
+#, python-format
+msgid "WPML %s is active."
+msgstr "WPML %s は有効です。"
+
+#: includes/class-diagnostics.php:156
+msgid "WPML is active, but its language API is unavailable."
+msgstr "WPMLは有効ですが、言語APIを利用できません。"
+
+#: includes/class-diagnostics.php:147
+msgid "WPML is not active."
+msgstr "WPMLは有効ではありません。"
+
+#: includes/class-diagnostics.php:188 includes/class-diagnostics.php:208
+msgid "WPML languages"
+msgstr "WPML言語"
+
+#: includes/class-posts.php:674
+#, python-format
+msgid "WPML n’a créé aucune information linguistique pour l’article traduit #%d."
+msgstr "WPMLは翻訳済み投稿 #%d の言語情報を作成しませんでした。"
+
+#: includes/class-posts.php:567
+msgid ""
+"WPML n’est pas complètement initialisé : l’action "
+"wpml_set_element_language_details est indisponible."
+msgstr "WPMLが完全に初期化されていません: wpml_set_element_language_details アクションを利用できません。"
+
+#: admin/views/diagnostics.php:14
+msgid "Warning"
+msgstr "警告"
+
+#: admin/views/diagnostics.php:293
+msgid "Warnings"
+msgstr "警告"
+
+#: includes/class-diagnostics.php:88
+msgid "WordPress %1$s is installed. Version %2$s or later is recommended."
+msgstr "WordPress %1$s がインストールされています。%2$s 以降を推奨します。"
+
+#: includes/class-diagnostics.php:103
+#, python-format
+msgid "WordPress %s is installed."
+msgstr "WordPress %s がインストールされています。"
+
+#: includes/class-diagnostics.php:425
+msgid "WordPress WP-Cron is disabled. A server cron must call wp-cron.php."
+msgstr "WordPressのWP-Cronが無効です。サーバーのcronからwp-cron.phpを呼び出す必要があります。"
+
+#: includes/class-translator.php:135
+#, python-format
+msgid "WordPress n’a pas créé la traduction de l’article #%d."
+msgstr "WordPressは投稿 #%d の翻訳を作成しませんでした。"
+
+#: includes/class-diagnostics.php:85 includes/class-diagnostics.php:100
+msgid "WordPress version"
+msgstr "WordPressバージョン"
+
+#: admin/class-diagnostics.php:13
+msgid "You do not have the required permissions."
+msgstr "必要な権限がありません。"
+
+#: admin/views/settings.php:244
+msgid "Your key is used to send article content to OpenAI."
+msgstr "投稿内容をOpenAIへ送信するためにAPIキーが使用されます。"
+
+#: admin/views/dashboard.php:729
+msgid "Your latest translated articles will appear here."
+msgstr "最近翻訳した投稿がここに表示されます。"
+
+#: admin/views/diagnostics.php:215
+msgid "checks passed"
+msgstr "件のチェックに合格"
+
+#: includes/class-diagnostics.php:461
+msgid "d/m/Y \\a\\\t H:i:s"
+msgstr "d/m/Y \\a\\\t H:i:s"
+
+#: admin/class-admin.php:588
+msgid "dans la langue source ou leurs traductions existent déjà."
+msgstr "元の言語ではない、または翻訳がすでに存在します。"
+
+#: includes/class-openai.php:378
+msgid "raison inconnue"
+msgstr "不明な理由"
+
+#: admin/views/settings.php:264
+msgid "sk-proj-…"
+msgstr "sk-proj-…"
+
+#: includes/class-diagnostics.php:245
+msgid "source language"
+msgstr "元の言語"
+
+#: admin/class-admin.php:684
+msgid "sélection automatique"
+msgstr "自動選択"
+
+#: admin/class-admin.php:683
+msgid "sélection manuelle"
+msgstr "手動選択"
+
+#: includes/class-diagnostics.php:249
+msgid "target language"
+msgstr "翻訳先言語"
+
+#: admin/views/faq.php
+msgid "Frequently asked questions"
+msgstr "よくある質問"
+
+#: admin/views/faq.php
+msgid "FAQ"
+msgstr "FAQ"
+
+#: admin/views/faq.php
+msgid "You do not have permission to access this page."
+msgstr "このページにアクセスする権限がありません。"
+
+#: admin/views/faq.php
+msgid "Getting started"
+msgstr "はじめに"
+
+#: admin/views/faq.php
+msgid "What does SmartTranslate AI require?"
+msgstr "SmartTranslate AI の利用に必要なものは何ですか？"
+
+#: admin/views/faq.php
+msgid ""
+"SmartTranslate AI requires WordPress, WPML Multilingual CMS and your own "
+"OpenAI API key. The Premium add-on also requires an active SmartTranslate AI"
+" Premium license."
+msgstr ""
+"SmartTranslate AI には WordPress、WPML Multilingual CMS、ご自身の OpenAI API "
+"キーが必要です。Premium アドオンには有効な SmartTranslate AI Premium ライセンスも必要です。"
+
+#: admin/views/faq.php
+msgid "Do I need a ChatGPT Plus subscription?"
+msgstr "ChatGPT Plus の契約は必要ですか？"
+
+#: admin/views/faq.php
+msgid ""
+"No. ChatGPT Plus is not required. SmartTranslate AI uses the OpenAI API, "
+"which is a separate service and requires an API key."
+msgstr ""
+"いいえ。ChatGPT Plus は必要ありません。SmartTranslate AI は別サービスである OpenAI API を使用するため、API"
+" キーが必要です。"
+
+#: admin/views/faq.php
+msgid "Is OpenAI usage included with SmartTranslate AI Premium?"
+msgstr "OpenAI の利用料金は SmartTranslate AI Premium に含まれていますか？"
+
+#: admin/views/faq.php
+msgid ""
+"No. OpenAI API usage is billed separately by OpenAI. You use your own API "
+"key and remain in control of your OpenAI account and usage."
+msgstr ""
+"いいえ。OpenAI API の利用料金は OpenAI から別途請求されます。ご自身の API キーを使用し、OpenAI "
+"アカウントと利用状況をご自身で管理できます。"
+
+#: admin/views/faq.php
+msgid "Translations"
+msgstr "翻訳"
+
+#: admin/views/faq.php
+msgid "Can I review translations before publishing them?"
+msgstr "公開前に翻訳を確認できますか？"
+
+#: admin/views/faq.php
+msgid ""
+"Yes. Choose Draft as the translation status. This lets you review and edit "
+"the translated article before publishing it."
+msgstr "はい。翻訳ステータスを下書きにすると、公開前に翻訳記事を確認・編集できます。"
+
+#: admin/views/faq.php
+msgid "Can I translate a specific article by its WordPress ID?"
+msgstr "WordPress の ID を指定して特定の記事を翻訳できますか？"
+
+#: admin/views/faq.php
+msgid ""
+"Yes. Choose Select by article IDs and enter the WordPress ID of the source "
+"article. The Free edition processes one article at a time."
+msgstr "はい。「記事 ID で選択」を選び、元記事の WordPress ID を入力します。無料版では一度に 1 記事を処理します。"
+
+#: admin/views/faq.php
+msgid "Does SmartTranslate AI overwrite an existing WPML translation?"
+msgstr "SmartTranslate AI は既存の WPML 翻訳を上書きしますか？"
+
+#: admin/views/faq.php
+msgid ""
+"No. Articles that already have a translation in the selected target language"
+" are skipped."
+msgstr "いいえ。選択した対象言語の翻訳がすでに存在する記事はスキップされます。"
+
+#: admin/views/faq.php
+msgid "Why does SmartTranslate AI say that no article was found?"
+msgstr "SmartTranslate AI が記事が見つからないと表示するのはなぜですか？"
+
+#: admin/views/faq.php
+msgid ""
+"Check that the source and target languages are different, that the article "
+"belongs to the selected source language, and that it does not already have a"
+" WPML translation in the target language."
+msgstr "元言語と対象言語が異なること、記事が選択した元言語に属していること、対象言語の WPML 翻訳がすでに存在しないことを確認してください。"
+
+#: admin/views/faq.php
+msgid "Do translations continue if I close my browser?"
+msgstr "ブラウザーを閉じても翻訳は続きますか？"
+
+#: admin/views/faq.php
+msgid "Free and Premium"
+msgstr "無料版とプレミアム版"
+
+#: admin/views/faq.php
+msgid "What is the main limitation of the Free edition?"
+msgstr "無料版の主な制限は何ですか？"
+
+#: admin/views/faq.php
+msgid ""
+"The Free edition adds one article per launch to the translation queue. It is"
+" designed for testing and occasional translations."
+msgstr "無料版では 1 回の実行につき 1 記事を翻訳キューに追加します。テストや時々の翻訳向けです。"
+
+#: admin/views/faq.php
+msgid "What does SmartTranslate AI Premium add?"
+msgstr "SmartTranslate AI Premium では何が追加されますか？"
+
+#: admin/views/faq.php
+msgid "Can I schedule automatic translations?"
+msgstr "自動翻訳をスケジュールできますか？"
+
+#: admin/views/faq.php
+msgid ""
+"Yes, with SmartTranslate AI Premium. Automations can periodically find "
+"untranslated content and add it to the translation queue."
+msgstr "はい。SmartTranslate AI Premium では、自動化機能が未翻訳コンテンツを定期的に見つけて翻訳キューに追加できます。"
+
+#: admin/views/faq.php
+msgid "Troubleshooting"
+msgstr "トラブルシューティング"
+
+#: admin/views/faq.php
+msgid "What should I check when a translation fails?"
+msgstr "翻訳に失敗した場合は何を確認すればよいですか？"
+
+#: admin/views/faq.php
+msgid "Why can a translation remain pending?"
+msgstr "翻訳が保留のままになるのはなぜですか？"
+
+#: admin/views/faq.php
+msgid "Which languages can I use?"
+msgstr "どの言語を使用できますか？"
+
+#: admin/views/faq.php
+msgid ""
+"SmartTranslate AI uses the active languages configured in WPML. Translation "
+"quality can vary depending on the language pair, subject and source content."
+msgstr ""
+"SmartTranslate AI は WPML "
+"で有効に設定された言語を使用します。翻訳品質は言語の組み合わせ、テーマ、元コンテンツによって異なる場合があります。"
+
+#: admin/views/faq.php
+msgid ""
+"Find quick answers about installation, translations, Premium features and "
+"troubleshooting."
+msgstr "インストール、翻訳、Premium 機能、トラブルシューティングに関する回答をすばやく確認できます。"
+
+#: admin/views/faq.php
+msgid ""
+"For the best first test, configure WPML and your OpenAI API key, then create"
+" translations as drafts so you can review them before publication."
+msgstr "最初のテストでは、WPML と OpenAI API キーを設定し、翻訳を下書きとして作成して公開前に確認することをおすすめします。"
+
+#: admin/views/faq.php
+msgid "Still need help?"
+msgstr "まだサポートが必要ですか？"
+
+#: admin/views/faq.php
+msgid "Run Diagnostics before contacting support"
+msgstr "サポートに問い合わせる前に診断を実行してください"
+
+#: admin/views/faq.php
+msgid ""
+"Diagnostics checks the main requirements and gives you useful technical "
+"information when something is not working as expected."
+msgstr "診断では主な要件を確認し、期待どおりに動作しない場合に役立つ技術情報を表示します。"
+
+#: admin/views/faq.php
+msgid ""
+"Yes. Once added to the queue, translations continue in the background even "
+"if you close your browser, as long as WordPress can run its scheduled tasks "
+"normally."
+msgstr ""
+"はい。翻訳がキューに追加されると、ブラウザーを閉じてもバックグラウンドで処理が続きます。WordPress "
+"が予定されたタスクを正常に実行できる状態である必要があります。"
+
+#: admin/views/faq.php
+msgid ""
+"Premium adds bulk translations, scheduled automations and complete "
+"translation history."
+msgstr "Premium では、一括翻訳、スケジュールされた自動化、完全な翻訳履歴を利用できます。"
+
+#: admin/views/faq.php
+msgid ""
+"Open Diagnostics and check WPML, the OpenAI connection and the plugin files."
+" Diagnostics also checks whether WordPress can run the background tasks used"
+" for translations. The History page can show the error recorded for a failed"
+" translation."
+msgstr ""
+"診断を開き、WPML、OpenAI 接続、プラグインファイルを確認してください。診断では、翻訳に使用されるバックグラウンドタスクを WordPress "
+"が実行できるかどうかも確認します。履歴ページでは、失敗した翻訳に記録されたエラーを確認できます。"
+
+#: admin/views/faq.php
+msgid ""
+"Pending articles are waiting for WordPress to process the translation queue "
+"in the background. If they stay pending for an unusually long time, run "
+"Diagnostics and check the background task status."
+msgstr ""
+"保留中の記事は、WordPress "
+"がバックグラウンドで翻訳キューを処理するのを待っています。通常より長く保留されたままの場合は、診断を実行してバックグラウンドタスクの状態を確認してください。"
+
+#: admin/class-admin.php:680
+msgid "%1$d article(s) ajouté(s) à la file (%2$s). IDs : #%3$s"
+msgstr "%d 件の投稿をキューに追加しました（%s）。ID: #%s"
+
+#: admin/class-admin.php:690
+msgid " %1$d ID(s) ignoré(s) : #%2$s."
+msgstr " %d 件のIDを無視しました: #%s。"
+
+#: includes/class-translator.php:52
+msgid "Aucun article en \"%1$s\" sans traduction \"%2$s\" n’a été trouvé."
+msgstr "「%s」の投稿で「%s」への翻訳がないものは見つかりませんでした。"
+
+#: includes/class-translator.php:172
+msgid "Échec de la traduction de l’article #%1$d : %2$s"
+msgstr "投稿 #%d の翻訳に失敗しました: %s"
+
+#: includes/class-translator.php:268
+msgid "Une traduction en \"%1$s\" existe déjà pour l’article #%2$d."
+msgstr "投稿 #%d にはすでに「%s」への翻訳があります。"
+
+#: includes/class-openai.php:343
+msgid "Erreur OpenAI (%1$d) : %2$s"
+msgstr "OpenAIエラー（%d）: %s"
+
+#: includes/class-posts.php:479
+msgid "Impossible de récupérer la taxonomie \"%1$s\" : %2$s"
+msgstr "タクソノミー「%s」を取得できませんでした: %s"
+
+#: includes/class-posts.php:542
+msgid "Impossible de copier la taxonomie \"%1$s\" : %2$s"
+msgstr "タクソノミー「%s」をコピーできませんでした: %s"
+
+#: includes/class-posts.php:598
+msgid ""
+"Les types des articles sont différents : source \"%1$s\", traduction "
+"\"%2$s\"."
+msgstr "投稿タイプが異なります: 元「%s」、翻訳「%s」。"
+
+#: includes/class-posts.php:683
+msgid ""
+"WPML a placé l’article traduit #%1$d dans le groupe #%2$d au lieu du groupe "
+"#%3$d."
+msgstr "WPMLは翻訳済み投稿 #%d をグループ #%d ではなくグループ #%d に配置しました。"
+
+#: includes/class-posts.php:694
+msgid ""
+"WPML a enregistré la langue \"%1$s\" pour l’article #%2$d au lieu de "
+"\"%3$s\"."
+msgstr "WPMLは投稿 #%d の言語を「%s」ではなく「%s」として保存しました。"
+
+#: includes/class-cron.php:358
+msgid "Traductions terminées : %1$d article(s) traduit(s) sur %2$d. %3$d échec(s)."
+msgstr "翻訳完了: %d 件中 %d 件を翻訳。失敗 %d 件。"
+
+#: includes/class-cron.php:406
+msgid "Échec définitif de l’article #%1$d : %2$s"
+msgstr "投稿 #%d で恒久的な失敗が発生しました: %s"
+

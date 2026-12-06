@@ -5,7 +5,20 @@ class SAMSAM80_TA_OpenAI
 
     private $apiKey;
 
+    private const TEXT_PRICES = [
+        'gpt-5'      => [1.25, 0.125, 10.00],
+        'gpt-5-mini' => [0.25, 0.025, 2.00],
+    ];
+
     private $model;
+
+    public static function estimateCost(string $model, int $input, int $cached, int $output): float
+    {
+        [$inputRate, $cacheRate, $outputRate] = self::TEXT_PRICES[$model] ?? self::TEXT_PRICES['gpt-5-mini'];
+        $cached = min(max(0, $cached), $input);
+
+        return ((($input - $cached) * $inputRate) + ($cached * $cacheRate) + ($output * $outputRate)) / 1000000;
+    }
 
     public function __construct()
     {
@@ -17,7 +30,8 @@ class SAMSAM80_TA_OpenAI
 
         $this->apiKey = $options['api_key'] ?? '';
 
-        $this->model = $options['model'] ?? 'gpt-5-mini';
+        $model = $options['model'] ?? 'gpt-5-mini';
+        $this->model = isset(self::TEXT_PRICES[$model]) ? $model : 'gpt-5-mini';
 
     }
 
@@ -62,22 +76,15 @@ class SAMSAM80_TA_OpenAI
             $response
         );
 
-        $body = json_decode(
-            wp_remote_retrieve_body($response),
-            true
-        );
-
-        if ($code != 200) {
-
+        if ($code < 200 || $code >= 300) {
             return new WP_Error(
-
                 'openai',
-
-                $body['error']['message']
-                ?? __('Erreur inconnue', 'samsam80-translation-assistant')
-
+                sprintf(
+                    /* translators: %d: HTTP status code. */
+                    __('La connexion à OpenAI a échoué (HTTP %d).', 'samsam80-translation-assistant'),
+                    (int) $code
+                )
             );
-
         }
 
         return true;
@@ -147,7 +154,7 @@ class SAMSAM80_TA_OpenAI
                 'slug'    => $payload['slug'],
                 'seo_title' => (string) ($payload['seo_title'] ?? ''),
                 'seo_description' => (string) ($payload['seo_description'] ?? ''),
-            ],
+            ] + (isset($payload['elementor_text']) ? ['elementor_text' => $payload['elementor_text']] : []),
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
         );
 
@@ -189,7 +196,7 @@ class SAMSAM80_TA_OpenAI
             * Tu peux remplacer ce modèle par celui enregistré
             * dans les réglages de ton plugin.
             */
-            'model' => 'gpt-5-mini',
+            'model' => $this->model,
 
             'instructions' => $instructions,
 
@@ -269,6 +276,20 @@ class SAMSAM80_TA_OpenAI
             'store' => false,
         ];
 
+        if (isset($payload['elementor_text'])) {
+            $requestBody['instructions'] .= '\nTraduis aussi chaque champ Elementor en conservant ses clés et son HTML.';
+            $schema = &$requestBody['text']['format']['schema'];
+            $keys = array_keys($payload['elementor_text']);
+            $schema['properties']['elementor_text'] = [
+                'type' => 'object',
+                'properties' => array_fill_keys($keys, ['type' => 'string']),
+                'required' => $keys,
+                'additionalProperties' => false,
+            ];
+            $schema['required'][] = 'elementor_text';
+            unset($schema);
+        }
+
         $response = wp_remote_post(
             'https://api.openai.com/v1/responses',
             [
@@ -287,23 +308,12 @@ class SAMSAM80_TA_OpenAI
         );
 
 
-        /*
-        * Erreur WordPress, réseau, DNS, SSL ou délai dépassé.
-        */
-        /*if (is_wp_error($response)) {
+        if (is_wp_error($response)) {
             throw new RuntimeException(
-                esc_html__('Erreur de connexion à OpenAI : ', 'samsam80-translation-assistant')
-                . esc_html($response->get_error_message())
+                esc_html__('Impossible de joindre OpenAI. Réessayez dans quelques instants.', 'samsam80-translation-assistant')
             );
-        }*/
+        }
 
-       /* if (is_wp_error($response)) {
-
-            wp_send_json_error([
-                'message' => esc_html($response->get_error_message()),
-            ]);
-        }*/
-//print_r("translatePost openAI"); die();
         $statusCode = wp_remote_retrieve_response_code($response);
         $responseBody = wp_remote_retrieve_body($response);
 
@@ -313,9 +323,6 @@ class SAMSAM80_TA_OpenAI
         * Erreur HTTP renvoyée par OpenAI.
         */
         if ($statusCode < 200 || $statusCode >= 300) {
-
-            $errorMessage = $decodedResponse['error']['message']
-                ?? __('Erreur inconnue renvoyée par OpenAI.', 'samsam80-translation-assistant');
 
             switch ($statusCode) {
 
@@ -354,10 +361,9 @@ class SAMSAM80_TA_OpenAI
                 default:
                     throw new RuntimeException(
                         sprintf(
-                            /* translators: 1: dynamic value, 2: dynamic value. */
-                            esc_html__('Erreur OpenAI (%1$d) : %2$s', 'samsam80-translation-assistant'),
-                            esc_html((string) $statusCode),
-                            esc_html($errorMessage)
+                            /* translators: %d: HTTP status code. */
+                            esc_html__('Erreur OpenAI (HTTP %d).', 'samsam80-translation-assistant'),
+                            (int) $statusCode
                         )
                     );
             }
@@ -389,8 +395,7 @@ class SAMSAM80_TA_OpenAI
             foreach ($outputItem['content'] ?? [] as $contentItem) {
                 if (($contentItem['type'] ?? '') === 'refusal') {
                     throw new RuntimeException(
-                        esc_html__('OpenAI a refusé la traduction : ', 'samsam80-translation-assistant')
-                        . esc_html((string) ($contentItem['refusal'] ?? esc_html__('raison inconnue', 'samsam80-translation-assistant')))
+                        esc_html__('OpenAI a refusé la traduction.', 'samsam80-translation-assistant')
                     );
                 }
 
@@ -446,6 +451,12 @@ class SAMSAM80_TA_OpenAI
         * Il ne faut pas appliquer sanitize_text_field() au contenu,
         * sinon WordPress supprimerait une partie du HTML.
         */
+        foreach (array_keys($payload['elementor_text'] ?? []) as $key) {
+            if (!is_string($translation['elementor_text'][$key] ?? null)) {
+                throw new RuntimeException(esc_html__('Réponse Elementor incomplète.', 'samsam80-translation-assistant'));
+            }
+        }
+
         $translation['slug'] = sanitize_title(
             $translation['slug']
         );
@@ -483,6 +494,8 @@ class SAMSAM80_TA_OpenAI
             'openai_response_id' => $decodedResponse['id'] ?? null,
 
             'usage' => $decodedResponse['usage'] ?? [],
+            'elementor_text' => $translation['elementor_text'] ?? [],
+            'model' => $this->model,
         ];
     }
 

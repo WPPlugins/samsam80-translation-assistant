@@ -151,13 +151,16 @@ document.addEventListener('DOMContentLoaded', function () {
         );
 
         updateQueueBadges(
-            Number(data.queue_count || 0)
+            Number(data.queue_count || 0),
+            data.queue_count_label,
+            data.labels
         );
 
         updateQueueList(
             Array.isArray(data.queue)
                 ? data.queue
-                : []
+                : [],
+            data.labels
         );
     }
 
@@ -175,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
         element.textContent = String(value);
     }
 
-    function updateQueueBadges(count) {
+    function updateQueueBadges(count, countLabel, labels) {
         const statusBadge = document.getElementById(
             'sta-queue-status-badge'
         );
@@ -183,8 +186,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (statusBadge) {
             statusBadge.textContent =
                 count > 0
-                    ? 'Processing'
-                    : 'Queue empty';
+                    ? labels.processing
+                    : labels.empty;
 
             statusBadge.classList.toggle(
                 'sta-stat-badge-warning',
@@ -202,10 +205,7 @@ document.addEventListener('DOMContentLoaded', function () {
         );
 
         if (queueTotal) {
-            queueTotal.textContent =
-                count === 1
-                    ? '1 article'
-                    : count + ' articles';
+            queueTotal.textContent = countLabel;
 
             queueTotal.classList.toggle(
                 'sta-stat-badge-warning',
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    function updateQueueList(queue) {
+    function updateQueueList(queue, labels) {
         const container = document.getElementById(
             'sta-queue-content'
         );
@@ -236,11 +236,11 @@ document.addEventListener('DOMContentLoaded', function () {
             icon.className = 'dashicons dashicons-yes-alt';
 
             const title = document.createElement('h3');
-            title.textContent = 'Queue empty';
+            title.textContent = labels.empty;
 
             const text = document.createElement('p');
             text.textContent =
-                'No articles are currently waiting for translation.';
+                labels.emptyDescription;
 
             empty.append(icon, title, text);
             container.replaceChildren(empty);
@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             appendTextSpan(
                 meta,
-                'Pending'
+                labels.pending
             );
 
             content.append(title, meta);
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 edit.href = item.edit_url;
                 edit.className = 'button button-small';
-                edit.textContent = 'Edit';
+                edit.textContent = labels.edit;
 
                 row.appendChild(edit);
             }

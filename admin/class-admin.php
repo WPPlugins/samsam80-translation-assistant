@@ -6,10 +6,22 @@ if (!defined('ABSPATH')) {
 
 class SAMSAM80_TA_Admin
 {
+    private $failedTranslationIds = [];
+
     public function __construct()
     {
         add_action('admin_menu', [$this, 'menu']);
         add_action('admin_init', [$this, 'registerSettings']);
+        add_filter('post_row_actions', [$this, 'addTranslationRowAction'], 10, 2);
+        add_filter('page_row_actions', [$this, 'addTranslationRowAction'], 10, 2);
+        add_filter('manage_posts_columns', [$this, 'addTranslationStatusColumn']);
+        add_filter('manage_pages_columns', [$this, 'addTranslationStatusColumn']);
+        add_action('restrict_manage_posts', [$this, 'renderStatusLanguageFilter'], 10, 2);
+        add_action('pre_get_posts', [$this, 'filterTranslationStatus'], 99);
+        add_action('manage_posts_custom_column', [$this, 'renderTranslationStatusColumn'], 10, 2);
+        add_action('manage_pages_custom_column', [$this, 'renderTranslationStatusColumn'], 10, 2);
+
+        add_action('current_screen', [$this, 'registerTranslationBulkActions']);
 
         add_action(
             'admin_post_samsam80_ta_test_connection',
@@ -18,9 +30,246 @@ class SAMSAM80_TA_Admin
         add_action('wp_ajax_samsam80_ta_test_connection', [$this, 'ajaxTestConnection']);
         add_action('wp_ajax_samsam80_ta_test_translation', [$this, 'ajaxTestTranslation']);
 
+        add_action('admin_post_samsam80_ta_refresh_translation', [$this, 'refreshTranslation']);
+
         add_action('admin_enqueue_scripts', [$this, 'enqueueScripts']);
 
         add_action('wp_ajax_samsam80_ta_translation_status', [$this, 'ajaxTranslationStatus']);
+    }
+
+    public function registerTranslationBulkActions(WP_Screen $screen): void
+    {
+        if ($screen->base !== 'edit' || !$screen->post_type) {
+            return;
+        }
+
+        add_filter('bulk_actions-' . $screen->id, [$this, 'addTranslationBulkAction']);
+        add_filter('handle_bulk_actions-' . $screen->id, [$this, 'handleTranslationBulkAction'], 10, 3);
+    }
+
+    public function addTranslationStatusColumn(array $columns): array
+    {
+        $screen = get_current_screen();
+        if (current_user_can('manage_options') && $screen && $this->isTranslatedPostType($screen->post_type)) {
+            $columns['samsam80_ta_status'] = __('SmartTranslate status', 'samsam80-translation-assistant');
+        }
+
+        return $columns;
+    }
+
+    public function renderStatusLanguageFilter(string $postType, string $position): void
+    {
+        if ($position !== 'top' || !$this->isTranslatedPostType($postType) || !current_user_can('manage_options')) {
+            return;
+        }
+
+        $languages = apply_filters('wpml_active_languages', [], ['skip_missing' => 0]); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+        if (!is_array($languages) || !$languages) {
+            return;
+        }
+
+        echo '<label class="screen-reader-text" for="sta-status-language">' . esc_html__('SmartTranslate status language', 'samsam80-translation-assistant') . '</label>';
+        echo '<select name="sta_status_language" id="sta-status-language">';
+        $selectedLanguage = $this->statusLanguage();
+        foreach ($languages as $language) {
+            $code = sanitize_key($language['code'] ?? '');
+            printf(
+                '<option value="%s" %s>%s</option>',
+                esc_attr($code),
+                selected($selectedLanguage, $code, false),
+                esc_html($language['native_name'] ?? $code)
+            );
+        }
+        echo '</select>';
+        echo '<label class="screen-reader-text" for="sta-status">' . esc_html__('SmartTranslate status', 'samsam80-translation-assistant') . '</label>';
+        echo '<select name="sta_status_filter" id="sta-status">';
+        echo '<option value="">' . esc_html__('All translation statuses', 'samsam80-translation-assistant') . '</option>';
+        foreach ($this->translationStatusLabels() as $status => $label) {
+            printf('<option value="%s" %s>%s</option>', esc_attr($status), selected($this->requestedTranslationStatus(), $status, false), esc_html($label));
+        }
+        echo '</select>';
+    }
+
+    private function requestedTranslationStatus(): string
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filter.
+        return isset($_GET['sta_status_filter']) && is_string($_GET['sta_status_filter']) ? sanitize_key(wp_unslash($_GET['sta_status_filter'])) : '';
+    }
+
+    private function translationStatusLabels(): array
+    {
+        return [
+            'missing' => __('Untranslated', 'samsam80-translation-assistant'),
+            'stale' => __('Translation needs updating', 'samsam80-translation-assistant'),
+            'translated' => __('Translated', 'samsam80-translation-assistant'),
+            'failed' => __('Translation error', 'samsam80-translation-assistant'),
+        ];
+    }
+
+    public function filterTranslationStatus(WP_Query $query): void
+    {
+        if (!is_admin() || !$query->is_main_query() || !current_user_can('manage_options')) {
+            return;
+        }
+
+        $screen = get_current_screen();
+        $requested = $this->requestedTranslationStatus();
+        if (!$screen || $screen->base !== 'edit' || !$this->isTranslatedPostType($screen->post_type)
+            || !isset($this->translationStatusLabels()[$requested])) {
+            return;
+        }
+
+        $target = $this->statusLanguage();
+        $candidateArgs = array_replace($query->query_vars, [
+            'fields' => 'ids',
+            'posts_per_page' => 200,
+            'posts_per_archive_page' => 200,
+            'showposts' => 0,
+            'ignore_sticky_posts' => true,
+            'nopaging' => false,
+            'no_found_rows' => true,
+            'orderby' => 'ID',
+            'order' => 'ASC',
+        ]);
+        unset($candidateArgs['offset']);
+        $matches = [];
+        for ($page = 1; ; $page++) {
+            $candidateArgs['paged'] = $page;
+            $candidateIds = (new WP_Query($candidateArgs))->posts;
+            foreach ($candidateIds as $postId) {
+                $post = get_post($postId);
+                if ($post && current_user_can('edit_post', $postId) && $this->translationStatus($post, $target) === $requested) {
+                    $matches[] = (int) $postId;
+                }
+            }
+
+            if (count($candidateIds) < $candidateArgs['posts_per_page']) {
+                break;
+            }
+        }
+
+        $query->set('post__in', $matches ?: [0]);
+    }
+
+    private function statusLanguage(): string
+    {
+        $options = get_option('samsam80_ta_settings', []);
+        // Read-only list display parameter.
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
+        if (isset($_GET['sta_status_language']) && is_string($_GET['sta_status_language'])) {
+            $requested = sanitize_key(wp_unslash($_GET['sta_status_language']));
+            $languages = apply_filters('wpml_active_languages', [], ['skip_missing' => 0]); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+            if (is_array($languages) && isset($languages[$requested])) {
+                return $requested;
+            }
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+        return sanitize_key($options['target_language'] ?? 'en');
+    }
+
+    public function renderTranslationStatusColumn(string $column, int $postId): void
+    {
+        if ($column !== 'samsam80_ta_status' || !current_user_can('manage_options')) {
+            return;
+        }
+
+        $post = get_post($postId);
+        $target = $this->statusLanguage();
+        if (!$post || !current_user_can('edit_post', $postId)) {
+            return;
+        }
+
+        $status = $this->translationStatus($post, $target);
+        if ($status !== '') {
+            echo esc_html($this->translationStatusLabels()[$status] . ' · ' . strtoupper($target));
+            if ($status === 'stale') {
+                $targetId = (int) apply_filters('wpml_object_id', $postId, $post->post_type, false, $target); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+                if (current_user_can('edit_post', $targetId)) {
+                    $url = add_query_arg(['page' => 'samsam80-ta-translator', 'sta_refresh_source' => $postId, 'sta_refresh_target' => $targetId], admin_url('admin.php'));
+                    printf('<br><a href="%s">%s</a>', esc_url($url), esc_html__('Review translation update', 'samsam80-translation-assistant'));
+                }
+            }
+        }
+    }
+
+    private function translationStatus(WP_Post $post, string $target): string
+    {
+        $targetId = (int) apply_filters('wpml_object_id', $post->ID, $post->post_type, false, $target); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+        if ($targetId === $post->ID) {
+            return '';
+        }
+
+        $translated = $targetId ? get_post($targetId) : null;
+        if (!$translated || $translated->post_status === 'trash') {
+            if (!isset($this->failedTranslationIds[$target])) {
+                $history = new SAMSAM80_TA_History();
+                $this->failedTranslationIds[$target] = array_fill_keys($history->getFailedSourceIds($target), true);
+            }
+
+            return isset($this->failedTranslationIds[$target][$post->ID]) ? 'failed' : 'missing';
+        }
+
+        $fingerprint = get_post_meta($targetId, '_samsam80_ta_source_fingerprint', true);
+        return $fingerprint && $fingerprint !== SAMSAM80_TA_Translator::sourceFingerprint($post) ? 'stale' : 'translated';
+    }
+
+    public function addTranslationRowAction(array $actions, WP_Post $post): array
+    {
+        if (
+            current_user_can('manage_options')
+            && current_user_can('edit_post', $post->ID)
+            && !in_array($post->post_status, ['trash', 'auto-draft'], true)
+            && $this->isTranslatedPostType($post->post_type)
+        ) {
+            $actions['samsam80_ta_translate'] = sprintf(
+                '<a href="%s">%s</a>',
+                esc_url($this->translationSelectionUrl([$post->ID])),
+                esc_html__('Translate with SmartTranslate AI', 'samsam80-translation-assistant')
+            );
+        }
+
+        return $actions;
+    }
+
+    public function addTranslationBulkAction(array $actions): array
+    {
+        $screen = get_current_screen();
+        if (
+            current_user_can('manage_options')
+            && $screen
+            && $this->isTranslatedPostType($screen->post_type)
+        ) {
+            $actions['samsam80_ta_translate'] = __('Translate with SmartTranslate AI', 'samsam80-translation-assistant');
+        }
+
+        return $actions;
+    }
+
+    public function handleTranslationBulkAction(string $redirect, string $action, array $postIds): string
+    {
+        if ($action !== 'samsam80_ta_translate' || !current_user_can('manage_options')) {
+            return $redirect;
+        }
+
+        $editable = array_filter(array_map('absint', $postIds), static function (int $postId): bool {
+            return current_user_can('edit_post', $postId);
+        });
+
+        return $editable ? $this->translationSelectionUrl($editable) : $redirect;
+    }
+
+    private function isTranslatedPostType(string $postType): bool
+    {
+        return $postType !== '' && (bool) apply_filters('wpml_is_translated_post_type', false, $postType); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+    }
+
+    private function translationSelectionUrl(array $postIds): string
+    {
+        return add_query_arg(
+            ['page' => 'samsam80-ta-translator', 'sta_post_ids' => implode(',', $postIds)],
+            admin_url('admin.php')
+        );
     }
 
     public function enqueueScripts(string $hookSuffix = ''): void
@@ -141,11 +390,17 @@ class SAMSAM80_TA_Admin
                     'testingConnection' => __('Test en cours…', 'samsam80-translation-assistant'),
                     'connectionError'   => __('Erreur lors du test de connexion :', 'samsam80-translation-assistant'),
                     'ajaxError'         => __('Une erreur AJAX est survenue.', 'samsam80-translation-assistant'),
+                    'previewError' => __('No eligible content to translate.', 'samsam80-translation-assistant'),
+                    'estimateConfirm' => __('Estimated OpenAI usage and cost in USD. Actual usage may differ. Start these translations?', 'samsam80-translation-assistant'),
+                    'estimateInput' => __('Input tokens', 'samsam80-translation-assistant'),
+                    'estimateOutput' => __('Output tokens', 'samsam80-translation-assistant'),
                     'addingToQueue'     => __('Ajout des articles à la file de traduction…', 'samsam80-translation-assistant'),
                     'queueError'        => __('Erreur lors de l’ajout à la file :', 'samsam80-translation-assistant'),
                     'statusError'       => __('Impossible de récupérer l’état des traductions.', 'samsam80-translation-assistant'),
                     /* translators: 1: dynamic value, 2: dynamic value, 3: dynamic value, 4: dynamic value. */
-                    'progress'          => __('Traduction en cours : %1$d article(s) traduit(s) sur %2$d. Article(s) restant(s) : %3$d. Échec(s) : %4$d.', 'samsam80-translation-assistant'),
+                    'progress'          => __('Translation in progress: %1$d of %2$d posts translated. Remaining: %3$d. Failed: %4$d.', 'samsam80-translation-assistant'),
+                    /* translators: 1: number translated, 2: total posts, 3: number failed. */
+                    'completed'         => __('Translation complete: %1$d of %2$d posts translated. Failed: %3$d.', 'samsam80-translation-assistant'),
                 ],
             ]
         );
@@ -293,6 +548,29 @@ class SAMSAM80_TA_Admin
 
     public function settingsPage()
     {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only review of the proposed update.
+        if (isset($_GET['sta_refresh_source'], $_GET['sta_refresh_target'])) {
+            // phpcs:disable WordPress.Security.NonceVerification.Recommended
+            $this->renderRefreshReview(absint(wp_unslash($_GET['sta_refresh_source'])), absint(wp_unslash($_GET['sta_refresh_target'])));
+            // phpcs:enable WordPress.Security.NonceVerification.Recommended
+            return;
+        }
+
+        $selectedPostIds = [];
+        $selectedTargetLanguage = '';
+        // Read-only prefill. The existing AJAX request requires its own nonce.
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
+        if (isset($_GET['sta_post_ids']) && is_string($_GET['sta_post_ids'])) {
+            $selectedPostIds = array_filter(array_map(
+                'absint',
+                explode(',', sanitize_text_field(wp_unslash($_GET['sta_post_ids'])))
+            ));
+        }
+        if ($selectedPostIds && isset($_GET['sta_target']) && is_string($_GET['sta_target'])) {
+            $selectedTargetLanguage = sanitize_key(wp_unslash($_GET['sta_target']));
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+
         require SAMSAM80_TA_PLUGIN_PATH . 'admin/views/settings.php';
     }
 
@@ -358,6 +636,52 @@ class SAMSAM80_TA_Admin
 
         echo "</pre>"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static HTML.
 
+        exit;
+    }
+
+    private function renderRefreshReview(int $sourceId, int $targetId): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('You do not have permission to access this page.', 'samsam80-translation-assistant'));
+        }
+
+        try {
+            [$source, $sourceLanguage, $targetLanguage, $snapshot] = (new SAMSAM80_TA_Translator())->getRefreshContext($sourceId, $targetId);
+        } catch (RuntimeException $error) {
+            wp_die(esc_html($error->getMessage()), '', ['back_link' => true]);
+        }
+
+        $settings = get_option('samsam80_ta_settings', []);
+        $model = $settings['model'] ?? 'gpt-5-mini';
+        $builderData = (string) get_post_meta($sourceId, '_elementor_data', true);
+        $tokens = (int) ceil(strlen($source->post_title . $source->post_excerpt . $source->post_content . $builderData) / 3);
+        $inputTokens = $tokens + 600;
+        $outputTokens = $tokens + 300;
+        $cost = SAMSAM80_TA_OpenAI::estimateCost($model, $inputTokens, 0, $outputTokens);
+
+        require SAMSAM80_TA_PLUGIN_PATH . 'admin/views/refresh-translation.php';
+    }
+
+    public function refreshTranslation(): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('You do not have permission to access this page.', 'samsam80-translation-assistant'));
+        }
+
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- These values scope the nonce checked immediately below.
+        $sourceId = isset($_POST['source_id']) ? absint(wp_unslash($_POST['source_id'])) : 0;
+        $targetId = isset($_POST['target_id']) ? absint(wp_unslash($_POST['target_id'])) : 0;
+        $snapshot = isset($_POST['snapshot']) && is_string($_POST['snapshot']) ? sanitize_text_field(wp_unslash($_POST['snapshot'])) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+        check_admin_referer('samsam80_ta_refresh_' . $sourceId . '_' . $targetId . '_' . $snapshot);
+
+        try {
+            (new SAMSAM80_TA_Translator())->refreshTranslation($sourceId, $targetId, $snapshot);
+        } catch (RuntimeException $error) {
+            wp_die(esc_html($error->getMessage()), '', ['back_link' => true]);
+        }
+
+        wp_safe_redirect(get_edit_post_link($targetId, 'raw') ?: admin_url('edit.php'));
         exit;
     }
 
@@ -539,11 +863,16 @@ class SAMSAM80_TA_Admin
                     $post = get_post($postId);
 
                     /*
-                    * L’ID doit correspondre à un article WordPress.
+                    * L’ID doit correspondre à un contenu traduisible dans WPML.
                     */
                     if (
                         !$post
-                        || $post->post_type !== 'post'
+                        || !current_user_can('edit_post', $postId)
+                        || !apply_filters(
+                            'wpml_is_translated_post_type', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+                            in_array($post->post_type, ['post', 'page'], true),
+                            $post->post_type
+                        )
                         || in_array(
                             $post->post_status,
                             ['trash', 'auto-draft'],
@@ -560,7 +889,7 @@ class SAMSAM80_TA_Admin
                     * à la langue source choisie.
                     */
                     $postLanguage = apply_filters(
-                        'wpml_element_language_code',
+                        'wpml_element_language_code', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
                         null,
                         [
                             'element_id'   => $postId,
@@ -714,6 +1043,10 @@ class SAMSAM80_TA_Admin
             * Sécurité supplémentaire :
             * suppression des doublons et limitation.
             */
+            $postIds = array_filter($postIds, static function (int $postId): bool {
+                return current_user_can('edit_post', $postId);
+            });
+
             $postIds = array_values(
                 array_unique(
                     array_filter(
@@ -742,6 +1075,34 @@ class SAMSAM80_TA_Admin
             if (empty($postIds)) {
                 wp_send_json_error([
                     'message' => __('Aucun article valide n’a été sélectionné.', 'samsam80-translation-assistant'),
+                ]);
+            }
+
+            if (isset($_POST['preview']) && '1' === $_POST['preview']) {
+                $inputTokens = 0;
+                $outputTokens = 0;
+                foreach ($postIds as $postId) {
+                    $post = get_post($postId);
+                    if (!$post || !current_user_can('edit_post', $postId)) {
+                        continue;
+                    }
+                    $builderData = get_post_meta($postId, '_elementor_data', true);
+                    $bytes = strlen($post->post_title . $post->post_excerpt . $post->post_content);
+                    if (is_string($builderData)) {
+                        $bytes += strlen($builderData);
+                    }
+                    $contentTokens = (int) ceil($bytes / 3);
+                    $inputTokens += $contentTokens + 600;
+                    $outputTokens += $contentTokens + 300;
+                }
+
+                $model = $options['model'] ?? 'gpt-5-mini';
+                wp_send_json_success([
+                    'post_ids' => $postIds,
+                    'input_tokens' => $inputTokens,
+                    'output_tokens' => $outputTokens,
+                    'estimated_cost' => SAMSAM80_TA_OpenAI::estimateCost($model, $inputTokens, 0, $outputTokens),
+                    'model' => $model,
                 ]);
             }
 

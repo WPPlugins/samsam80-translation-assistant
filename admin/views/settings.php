@@ -38,6 +38,21 @@ $samsam80_ta_post_ids_value = sanitize_textarea_field(
     $samsam80_ta_options['post_ids'] ?? ''
 );
 
+if (!empty($selectedPostIds)) {
+    $samsam80_ta_selection_mode = 'ids';
+    $samsam80_ta_post_ids_value = implode(', ', $selectedPostIds);
+    $samsam80_ta_first_post = get_post(reset($selectedPostIds));
+    if ($samsam80_ta_first_post && current_user_can('edit_post', $samsam80_ta_first_post->ID)) {
+        $samsam80_ta_selected_language = apply_filters('wpml_element_language_code', null, [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+            'element_id' => $samsam80_ta_first_post->ID,
+            'element_type' => $samsam80_ta_first_post->post_type,
+        ]);
+        if (is_string($samsam80_ta_selected_language) && $samsam80_ta_selected_language !== '') {
+            $samsam80_ta_source_language = sanitize_key($samsam80_ta_selected_language);
+        }
+    }
+}
+
 $samsam80_ta_limit = max(
     1,
     min(
@@ -55,7 +70,7 @@ $samsam80_ta_translation_status = sanitize_key(
  * Langues actives dans WPML.
  */
 $samsam80_ta_languages = apply_filters(
-    'wpml_active_languages',
+    'wpml_active_languages', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
     null,
     [
         'skip_missing' => 0,
@@ -65,6 +80,10 @@ $samsam80_ta_languages = apply_filters(
 
 if (!is_array($samsam80_ta_languages)) {
     $samsam80_ta_languages = [];
+}
+
+if (!empty($selectedTargetLanguage) && isset($samsam80_ta_languages[$selectedTargetLanguage])) {
+    $samsam80_ta_target_language = $selectedTargetLanguage;
 }
 
 /*
@@ -507,6 +526,16 @@ $samsam80_ta_legacy_message = isset($_GET['message'])
                                     <?php endforeach; ?>
 
                                 </select>
+                                <details>
+                                    <summary><?php esc_html_e('Additional target languages for this run', 'samsam80-translation-assistant'); ?></summary>
+                                    <?php foreach ($samsam80_ta_languages as $samsam80_ta_language) : ?>
+                                        <?php $samsam80_ta_code = sanitize_key($samsam80_ta_language['code'] ?? ''); ?>
+                                        <label>
+                                            <input type="checkbox" class="sta-extra-target" value="<?php echo esc_attr($samsam80_ta_code); ?>">
+                                            <?php echo esc_html($samsam80_ta_language['native_name'] ?? $samsam80_ta_code); ?>
+                                        </label>
+                                    <?php endforeach; ?>
+                                </details>
 
                             </div>
 
@@ -719,7 +748,7 @@ $samsam80_ta_legacy_message = isset($_GET['message'])
                                     <strong>
                                         <?php
                                         echo esc_html__(
-                                            'Select by article IDs',
+                                            'Select by post or page IDs',
                                             'samsam80-translation-assistant'
                                         );
                                         ?>
@@ -728,7 +757,7 @@ $samsam80_ta_legacy_message = isset($_GET['message'])
                                     <span>
                                         <?php
                                         echo esc_html__(
-                                            'Translate only the articles whose WordPress IDs you provide.',
+                                            'Translate only the posts or pages whose WordPress IDs you provide.',
                                             'samsam80-translation-assistant'
                                         );
                                         ?>
@@ -751,7 +780,7 @@ $samsam80_ta_legacy_message = isset($_GET['message'])
                             <label for="samsam80-ta-post-ids">
                                 <?php
                                 echo esc_html__(
-                                    'Article IDs',
+                                    'Post or page IDs',
                                     'samsam80-translation-assistant'
                                 );
                                 ?>

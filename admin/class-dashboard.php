@@ -111,6 +111,18 @@ class SAMSAM80_TA_Dashboard
                     $stats['translated'] ?? 0
                 ),
                 'queue_count' => count($queue),
+                'queue_count_label' => sprintf(
+                    /* translators: %d: number of articles. */
+                    _n('%d article', '%d articles', count($queue), 'samsam80-translation-assistant'),
+                    count($queue)
+                ),
+                'labels' => [
+                    'processing' => __('Processing', 'samsam80-translation-assistant'),
+                    'empty' => __('Queue empty', 'samsam80-translation-assistant'),
+                    'emptyDescription' => __('No articles are currently waiting for translation.', 'samsam80-translation-assistant'),
+                    'pending' => __('Pending', 'samsam80-translation-assistant'),
+                    'edit' => __('Edit', 'samsam80-translation-assistant'),
+                ],
                 'failed' => (int) (
                     $stats['failed'] ?? 0
                 ),

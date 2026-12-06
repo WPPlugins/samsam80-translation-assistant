@@ -556,7 +556,7 @@ if (!is_array($samsam80_ta_automations_option)) {
                     sprintf(
                         /* translators: 1: dynamic value, 2: dynamic value. */
                         __(
-                            'Page %1$samsam80_ta_d of %2$samsam80_ta_d',
+                            'Page %1$d of %2$d',
                             'samsam80-translation-assistant'
                         ),
                         (int) $currentPage,
@@ -898,11 +898,19 @@ if (!is_array($samsam80_ta_automations_option)) {
 
                                         </div>
 
+                                    <?php elseif ($samsam80_ta_status === 'failed' && $samsam80_ta_source_edit_url): ?>
+
+                                        <a class="button button-small" href="<?php echo esc_url(add_query_arg([
+                                            'page' => 'samsam80-ta-translator',
+                                            'sta_post_ids' => $samsam80_ta_source_post_id,
+                                            'sta_target' => sanitize_key($samsam80_ta_item['target_language'] ?? ''),
+                                        ], admin_url('admin.php'))); ?>">
+                                            <?php esc_html_e('Retry this translation', 'samsam80-translation-assistant'); ?>
+                                        </a>
+
                                     <?php elseif ($samsam80_ta_status === 'failed'): ?>
 
-                                        <span class="sta-deleted-post">
-                                            —
-                                        </span>
+                                        <span class="sta-deleted-post">—</span>
 
                                     <?php else: ?>
 

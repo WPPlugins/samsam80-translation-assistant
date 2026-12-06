@@ -327,7 +327,7 @@ class SAMSAM80_TA_Posts
     public function getLanguageInformation(int $postId)
     {
         return apply_filters(
-            'wpml_element_language_details',
+            'wpml_element_language_details', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
             null,
             [
                 'element_id'   => $postId,
@@ -447,6 +447,17 @@ class SAMSAM80_TA_Posts
                 $postStatus = 'draft';
                 break;
         }
+        $translatedParentId = (int) $sourcePost->post_parent;
+        if ($sourcePost->post_type === 'page' && $translatedParentId > 0) {
+            $translatedParentId = (int) apply_filters(
+                'wpml_object_id', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+                $translatedParentId,
+                'page',
+                false,
+                $targetLanguage
+            );
+        }
+
         $translatedPostId = wp_insert_post(
             [
                 'post_type'      => $sourcePost->post_type,
@@ -456,7 +467,7 @@ class SAMSAM80_TA_Posts
                 'post_content'   => $translatedContent,
                 'post_excerpt'   => $translatedExcerpt,
                 'post_author'    => (int) $sourcePost->post_author,
-                'post_parent'    => (int) $sourcePost->post_parent,
+                'post_parent'    => $translatedParentId,
                 'menu_order'     => (int) $sourcePost->menu_order,
                 'comment_status' => $sourcePost->comment_status,
                 'ping_status'    => $sourcePost->ping_status,
@@ -483,10 +494,24 @@ class SAMSAM80_TA_Posts
                 $targetLanguage
             );
 
+            if (isset($translation['elementor_data'])) {
+                $data = wp_json_encode($translation['elementor_data']);
+                if ($data === false) {
+                    throw new RuntimeException(__('Impossible d’encoder les données Elementor traduites.', 'samsam80-translation-assistant'));
+                }
+                update_post_meta($translatedPostId, '_elementor_edit_mode', 'builder');
+                update_post_meta($translatedPostId, '_elementor_data', wp_slash($data));
+                if (get_post_meta($translatedPostId, '_elementor_data', true) !== $data) {
+                    throw new RuntimeException(__('Impossible d’enregistrer les données Elementor traduites.', 'samsam80-translation-assistant'));
+                }
+                delete_post_meta($translatedPostId, '_elementor_css');
+            }
+
             // Copier l'image mise en avant.
             $this->copyFeaturedImage(
                 $sourcePostId,
-                $translatedPostId
+                $translatedPostId,
+                $targetLanguage
             );
 
             // Copier les catégories, étiquettes et taxonomies personnalisées.
@@ -540,7 +565,8 @@ class SAMSAM80_TA_Posts
      */
     private function copyFeaturedImage(
         int $sourcePostId,
-        int $translatedPostId
+        int $translatedPostId,
+        string $targetLanguage
     ): void {
         $thumbnailId = (int) get_post_thumbnail_id($sourcePostId);
 
@@ -558,6 +584,11 @@ class SAMSAM80_TA_Posts
             $attachment->post_type !== 'attachment'
         ) {
             return;
+        }
+
+        $localizedId = (int) apply_filters('wpml_object_id', $thumbnailId, 'attachment', false, $targetLanguage); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
+        if ($localizedId > 0 && get_post_type($localizedId) === 'attachment' && get_post_status($localizedId) !== 'trash') {
+            $thumbnailId = $localizedId;
         }
 
         $result = set_post_thumbnail(
@@ -653,7 +684,7 @@ class SAMSAM80_TA_Posts
                 * lorsqu'aucune traduction n'existe.
                 */
                 $translatedTermId = apply_filters(
-                    'wpml_object_id',
+                    'wpml_object_id', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
                     $sourceTermId,
                     $taxonomyName,
                     false,
@@ -682,12 +713,16 @@ class SAMSAM80_TA_Posts
                 continue;
             }
 
-            $result = wp_set_object_terms(
-                $translatedPostId,
-                $translatedTermIds,
-                $taxonomyName,
-                false
-            );
+            // The IDs are already resolved in the target language.
+            $keepResolvedTerms = static function (): bool {
+                return true;
+            };
+            add_filter('wpml_disable_term_adjust_id', $keepResolvedTerms);
+            try {
+                $result = wp_set_object_terms($translatedPostId, $translatedTermIds, $taxonomyName, false);
+            } finally {
+                remove_filter('wpml_disable_term_adjust_id', $keepResolvedTerms);
+            }
 
             if (is_wp_error($result)) {
                 throw new RuntimeException(
@@ -702,6 +737,52 @@ class SAMSAM80_TA_Posts
         }
     }
 
+
+    public function updateTranslationContent(int $targetId, string $targetLanguage, array $translation): void
+    {
+        $title = sanitize_text_field($translation['title'] ?? '');
+        if ($title === '') {
+            throw new RuntimeException(esc_html__('Le titre traduit est vide.', 'samsam80-translation-assistant'));
+        }
+
+        $content = $this->replaceInternalLinks(wp_kses_post($translation['content'] ?? ''), $targetLanguage);
+        $elementorData = isset($translation['elementor_data']) ? wp_json_encode($translation['elementor_data']) : null;
+        if ($elementorData === false) {
+            throw new RuntimeException(esc_html__('Impossible d’encoder les données Elementor traduites.', 'samsam80-translation-assistant'));
+        }
+
+        $previousElementorData = null;
+        if ($elementorData !== null) {
+            $previousElementorData = get_post_meta($targetId, '_elementor_data', true);
+            if ($previousElementorData !== $elementorData) {
+                update_post_meta($targetId, '_elementor_data', wp_slash($elementorData), $previousElementorData);
+                if (get_post_meta($targetId, '_elementor_data', true) !== $elementorData) {
+                    throw new RuntimeException(esc_html__('Impossible d’enregistrer les données Elementor traduites.', 'samsam80-translation-assistant'));
+                }
+            }
+        }
+
+        $updated = wp_update_post(wp_slash([
+            'ID' => $targetId,
+            'post_title' => $title,
+            'post_content' => $content,
+            'post_excerpt' => wp_kses_post($translation['excerpt'] ?? ''),
+        ]), true);
+
+        if (is_wp_error($updated) || !$updated) {
+            if ($elementorData !== null && $previousElementorData !== $elementorData) {
+                update_post_meta($targetId, '_elementor_data', wp_slash($previousElementorData), $elementorData);
+                if (get_post_meta($targetId, '_elementor_data', true) !== $previousElementorData) {
+                    throw new RuntimeException(esc_html__('The Elementor update failed and the previous layout could not be restored. Review the translation before retrying.', 'samsam80-translation-assistant'));
+                }
+            }
+            throw new RuntimeException(esc_html__('The translated content could not be updated.', 'samsam80-translation-assistant'));
+        }
+
+        if ($elementorData !== null) {
+            delete_post_meta($targetId, '_elementor_css');
+        }
+    }
 
     /**
      * Rattache un article traduit à son article source dans WPML.
@@ -795,7 +876,7 @@ class SAMSAM80_TA_Posts
         * Rattachement WPML.
         */
         do_action(
-            'wpml_set_element_language_details',
+            'wpml_set_element_language_details', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
             [
                 'element_id'           => $translatedPostId,
                 'element_type'         => $elementType,
@@ -895,7 +976,7 @@ class SAMSAM80_TA_Posts
                 }
 
                 $translatedPostId = apply_filters(
-                    'wpml_object_id',
+                    'wpml_object_id', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
                     $sourcePostId,
                     get_post_type($sourcePostId),
                     false,
@@ -927,7 +1008,7 @@ class SAMSAM80_TA_Posts
     public function getActiveLanguages(): array
     {
         $languages = apply_filters(
-            'wpml_active_languages',
+            'wpml_active_languages', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
             null,
             [
                 'skip_missing' => 0,

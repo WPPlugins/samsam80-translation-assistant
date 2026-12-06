@@ -32,7 +32,7 @@ $samsam80_ta_faq_sections = [
             ],
             [
                 'question' => __('Can I translate a specific article by its WordPress ID?', 'samsam80-translation-assistant'),
-                'answer'   => __('Yes. Choose Select by article IDs and enter one or more WordPress IDs of the source articles.', 'samsam80-translation-assistant'),
+                'answer'   => __('Yes. Choose Select by post or page IDs and enter one or more WordPress IDs of the source posts or pages.', 'samsam80-translation-assistant'),
             ],
             [
                 'question' => __('Does Translation Assistant overwrite an existing WPML translation?', 'samsam80-translation-assistant'),

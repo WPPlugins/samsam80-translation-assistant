@@ -169,6 +169,30 @@ class SAMSAM80_TA_History
         );
     }
 
+    public function getFailedSourceIds(string $targetLanguage): array
+    {
+        global $wpdb;
+
+        $table = self::getTableName();
+        $ids = $wpdb->get_col($wpdb->prepare(
+            "SELECT history.source_post_id
+            FROM %i AS history
+            INNER JOIN (
+                SELECT MAX(id) AS latest_id
+                FROM %i
+                WHERE target_language = %s
+                GROUP BY source_post_id
+            ) AS latest ON latest.latest_id = history.id
+            WHERE history.status = %s",
+            $table,
+            $table,
+            $targetLanguage,
+            'failed'
+        ));
+
+        return array_map('intval', $ids);
+    }
+
     /**
      * Compte les traductions réussies.
      */

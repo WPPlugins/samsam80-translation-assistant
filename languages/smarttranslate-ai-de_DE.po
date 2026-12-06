@@ -1,0 +1,1511 @@
+# German (Germany) translations for SmartTranslate AI.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the SmartTranslate AI
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartTranslate AI 1.1.2\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-08-12 12:36+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de_DE\n"
+"Language-Team: de_DE <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: includes/class-diagnostics.php:211
+msgid "%1$d active languages: %2$s."
+msgstr "%1$d aktive Sprachen: %2$s."
+
+#: includes/class-diagnostics.php:537
+msgid "%1$d automation(s), including %2$d active."
+msgstr "%1$d Automatisierung(en), davon %2$d aktiv."
+
+#: admin/views/dashboard.php:397
+#, python-format
+msgid "%d total"
+msgstr "%d insgesamt"
+
+#: admin/views/diagnostics.php:600
+msgid ""
+"A failed result may prevent a plugin feature from working. A warning "
+"indicates a configuration point to review, while a skipped test has not been"
+" executed."
+msgstr ""
+"Ein fehlgeschlagenes Ergebnis kann verhindern, dass eine Plugin-Funktion "
+"funktioniert. Eine Warnung weist auf einen zu prüfenden Konfigurationspunkt "
+"hin, während ein übersprungener Test nicht ausgeführt wurde."
+
+#: admin/views/settings.php:198
+msgid "AI configuration"
+msgstr "KI-Konfiguration"
+
+#: admin/views/dashboard.php:166
+msgid "API key configured"
+msgstr "API-Schlüssel konfiguriert"
+
+#: admin/views/dashboard.php:170
+msgid "API key missing"
+msgstr "API-Schlüssel fehlt"
+
+#: admin/class-admin.php:276
+msgid "Accès refusé"
+msgstr "Zugriff verweigert"
+
+#: admin/views/dashboard.php:415
+msgid "Active automations"
+msgstr "Aktive Automatisierungen"
+
+#: admin/class-admin.php:136
+msgid "Ajout des articles à la file de traduction…"
+msgstr "Beiträge werden zur Übersetzungswarteschlange hinzugefügt…"
+
+#: includes/class-diagnostics.php:599
+msgid "All active automations have a scheduled WP-Cron event."
+msgstr "Alle aktiven Automatisierungen haben ein geplantes WP-Cron-Ereignis."
+
+#: admin/views/history.php:410
+msgid "All executions"
+msgstr "Alle Ausführungen"
+
+#: admin/views/history.php:467
+msgid "All languages"
+msgstr "Alle Sprachen"
+
+#: includes/class-diagnostics.php:701
+msgid "All required plugin files are present."
+msgstr "Alle erforderlichen Plugin-Dateien sind vorhanden."
+
+#: admin/views/history.php:353
+msgid "All statuses"
+msgstr "Alle Status"
+
+#: admin/views/history.php:550
+msgid "Apply filters"
+msgstr "Filter anwenden"
+
+#: admin/views/history.php:511
+msgid "Article"
+msgstr "Beitrag"
+
+#: admin/class-dashboard.php:131 admin/views/dashboard.php:595
+#: admin/views/dashboard.php:799 admin/views/history.php:806
+#: admin/views/history.php:893
+#, python-format
+msgid "Article #%d"
+msgstr "Beitrag #%d"
+
+#: includes/class-cron.php:309
+#, python-format
+msgid "Article #%d traduit avec succès."
+msgstr "Beitrag #%d erfolgreich übersetzt."
+
+#: admin/views/settings.php:755
+msgid "Article IDs"
+msgstr "Beitrags-IDs"
+
+#: admin/views/settings.php:625
+msgid "Article selection"
+msgstr "Beitragsauswahl"
+
+#: includes/class-translator.php:130
+msgid "Article source : "
+msgstr "Quellbeitrag: "
+
+#: admin/views/settings.php:936
+msgid ""
+"Articles are added to the WP-Cron queue and translated one by one in the "
+"background."
+msgstr ""
+"Beiträge werden zur WP-Cron-Warteschlange hinzugefügt und nacheinander im "
+"Hintergrund übersetzt."
+
+#: admin/views/dashboard.php:376
+msgid "Articles currently waiting in the translation queue."
+msgstr "Beiträge, die derzeit in der Übersetzungswarteschlange warten."
+
+#: admin/views/dashboard.php:494
+msgid "Articles currently waiting to be translated."
+msgstr "Beiträge, die derzeit auf die Übersetzung warten."
+
+#: admin/views/settings.php:792
+msgid "Articles per batch"
+msgstr "Beiträge pro Durchlauf"
+
+#: includes/class-diagnostics.php:190
+msgid "At least two active WPML languages are required."
+msgstr "Mindestens zwei aktive WPML-Sprachen sind erforderlich."
+
+#: admin/class-admin.php:511
+msgid "Aucun ID d’article valide n’a été saisi."
+msgstr "Es wurde keine gültige Beitrags-ID eingegeben."
+
+#: admin/class-admin.php:663
+msgid "Aucun article n’a été ajouté. "
+msgstr "Es wurde kein Beitrag hinzugefügt. "
+
+#: admin/class-admin.php:641
+msgid "Aucun article valide n’a été sélectionné."
+msgstr "Es wurde kein gültiger Beitrag ausgewählt."
+
+#: admin/class-admin.php:606
+msgid "Aucun article à traduire n’a été trouvé."
+msgstr "Es wurde kein zu übersetzender Beitrag gefunden."
+
+#: admin/class-admin.php:586
+msgid "Aucun des articles saisis ne peut être traduit. "
+msgstr "Keiner der eingegebenen Beiträge kann übersetzt werden. "
+
+#: includes/class-statistics.php:145
+msgid "Aucune traduction enregistrée."
+msgstr "Keine Übersetzung gespeichert."
+
+#: admin/views/dashboard.php:839 admin/views/history.php:440
+#: admin/views/history.php:994
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: admin/views/history.php:215
+msgid "Automatic / Manual"
+msgstr "Automatisch / Manuell"
+
+#: admin/views/settings.php:677
+msgid "Automatic selection"
+msgstr "Automatische Auswahl"
+
+#: admin/views/dashboard.php:921
+msgid "Automatically translate new articles on a schedule."
+msgstr "Neue Beiträge automatisch nach Zeitplan übersetzen."
+
+#: admin/views/history.php:1037
+msgid "Automation"
+msgstr "Automatisierung"
+
+#: includes/class-diagnostics.php:583 includes/class-diagnostics.php:597
+msgid "Automation WP-Cron"
+msgstr "Automatisierung WP-Cron"
+
+#: includes/class-diagnostics.php:486 includes/class-diagnostics.php:518
+#: includes/class-diagnostics.php:534
+msgid "Automations"
+msgstr "Automatisierungen"
+
+#: admin/views/dashboard.php:118
+msgid "Available with SmartTranslate AI Premium"
+msgstr "Verfügbar mit SmartTranslate AI Premium"
+
+#: admin/views/diagnostics.php:116
+msgid "Back to dashboard"
+msgstr "Zurück zum Dashboard"
+
+#: admin/views/settings.php:1058
+msgid "Before you start"
+msgstr "Bevor Sie beginnen"
+
+#: admin/views/settings.php:1068
+msgid "Check that WPML is active and configured."
+msgstr "Prüfen Sie, ob WPML aktiv und konfiguriert ist."
+
+#: admin/views/diagnostics.php:95
+msgid "Check the technical configuration and the main components of the plugin."
+msgstr "Prüfen Sie die technische Konfiguration und die Hauptkomponenten des Plugins."
+
+#: admin/views/settings.php:634
+msgid "Choose how SmartTranslate AI selects articles to translate."
+msgstr "Wählen Sie aus, wie SmartTranslate AI die zu übersetzenden Beiträge auswählt."
+
+#: admin/views/settings.php:326
+msgid "Choose the model used to generate translations."
+msgstr "Wählen Sie das Modell aus, das für die Übersetzungen verwendet wird."
+
+#: admin/views/settings.php:397
+msgid "Choose the translation direction and the status of the generated articles."
+msgstr "Wählen Sie die Übersetzungsrichtung und den Status der erzeugten Beiträge."
+
+#: admin/views/settings.php:531
+msgid ""
+"Choose whether translated articles are published immediately or saved for "
+"review."
+msgstr ""
+"Wählen Sie, ob übersetzte Beiträge sofort veröffentlicht oder zur Prüfung "
+"gespeichert werden."
+
+#: admin/views/history.php:652
+msgid "Clear filters"
+msgstr "Filter löschen"
+
+#: includes/class-diagnostics.php:287
+msgid "Configuration is valid: %1$s → %2$s, model %3$s."
+msgstr "Konfiguration ist gültig: %1$s → %2$s, Modell %3$s."
+
+#: admin/views/settings.php:121
+msgid "Configure and launch AI-powered translations for your WordPress articles."
+msgstr ""
+"KI-gestützte Übersetzungen für Ihre WordPress-Beiträge konfigurieren und "
+"starten."
+
+#: admin/views/settings.php:207
+msgid "Configure the OpenAI connection used to translate your articles."
+msgstr ""
+"Die OpenAI-Verbindung konfigurieren, die zum Übersetzen Ihrer Beiträge "
+"verwendet wird."
+
+#: admin/views/settings.php:154
+msgid "Connection to OpenAI successful."
+msgstr "Verbindung zu OpenAI erfolgreich."
+
+#: admin/class-admin.php:183
+msgid "Connexion réussie."
+msgstr "Verbindung erfolgreich."
+
+#: admin/views/dashboard.php:1029
+msgid "Create an automation to translate articles on a schedule."
+msgstr "Eine Automatisierung erstellen, um Beiträge nach Zeitplan zu übersetzen."
+
+#: admin/views/dashboard.php:1045
+msgid "Create automation"
+msgstr "Automatisierung erstellen"
+
+#: includes/class-diagnostics.php:649
+msgid "Current status: %1$s. Completed: %2$d. Failed: %3$d."
+msgstr "Aktueller Status: %1$s. Abgeschlossen: %2$d. Fehlgeschlagen: %3$d."
+
+#: admin/class-admin.php:227 admin/class-admin.php:228
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: admin/views/settings.php:819
+msgid "Decrease"
+msgstr "Verringern"
+
+#: admin/views/diagnostics.php:438
+msgid "Detailed status of each requirement and plugin component."
+msgstr "Detaillierter Status jeder Anforderung und Plugin-Komponente."
+
+#: admin/views/dashboard.php:198
+msgid "Detected and active"
+msgstr "Erkannt und aktiv"
+
+#: admin/views/diagnostics.php:429
+msgid "Diagnostic results"
+msgstr "Diagnoseergebnisse"
+
+#: admin/class-admin.php:255 admin/views/diagnostics.php:86
+msgid "Diagnostics"
+msgstr "Diagnose"
+
+#: admin/views/settings.php:948
+msgid "Direction"
+msgstr "Richtung"
+
+#: admin/views/settings.php:553 admin/views/settings.php:1014
+msgid "Draft"
+msgstr "Entwurf"
+
+#: admin/views/settings.php:596
+msgid "Draft is recommended for your first translations."
+msgstr "Für die ersten Übersetzungen wird der Status „Entwurf“ empfohlen."
+
+#: admin/views/dashboard.php:647 admin/views/dashboard.php:884
+#: admin/views/history.php:921
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: includes/class-openai.php:280
+msgid "Erreur de connexion à OpenAI : "
+msgstr "OpenAI-Verbindungsfehler: "
+
+#: includes/class-openai.php:77
+msgid "Erreur inconnue"
+msgstr "Unbekannter Fehler"
+
+#: includes/class-openai.php:304
+msgid "Erreur inconnue renvoyée par OpenAI."
+msgstr "Unbekannter Fehler von OpenAI zurückgegeben."
+
+#: admin/class-admin.php:137
+msgid "Erreur lors de l’ajout à la file :"
+msgstr "Fehler beim Hinzufügen zur Warteschlange:"
+
+#: admin/class-admin.php:134
+msgid "Erreur lors du test de connexion :"
+msgstr "Fehler beim Verbindungstest:"
+
+#: admin/views/history.php:397
+msgid "Execution"
+msgstr "Ausführung"
+
+#: admin/views/diagnostics.php:18 admin/views/diagnostics.php:318
+#: admin/views/history.php:186 admin/views/history.php:383
+#: admin/views/history.php:1020
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: admin/views/dashboard.php:458
+msgid "Failures"
+msgstr "Fehler"
+
+#: admin/views/history.php:285
+msgid "Filter history"
+msgstr "Verlauf filtern"
+
+#: admin/views/history.php:311
+msgid "Filters active"
+msgstr "Filter aktiv"
+
+#: admin/views/settings.php:860
+msgid ""
+"Free version: one article per batch. Upgrade to Pro to unlock bulk "
+"translations."
+msgstr ""
+"Kostenlose Version: ein Beitrag pro Durchlauf. Upgrade auf Pro, um "
+"Massenübersetzungen freizuschalten."
+
+#: admin/views/settings.php:360
+msgid "GPT-5 Mini is generally faster and less expensive."
+msgstr "GPT-5 Mini ist im Allgemeinen schneller und kostengünstiger."
+
+#: admin/class-history.php:18
+msgid "Historique"
+msgstr "Verlauf"
+
+#: admin/class-history.php:17
+msgid "Historique des traductions"
+msgstr "Übersetzungsverlauf"
+
+#: admin/class-admin.php:246
+msgid "History"
+msgstr "Verlauf"
+
+#: includes/class-diagnostics.php:309 includes/class-diagnostics.php:327
+#: includes/class-diagnostics.php:345
+msgid "History table"
+msgstr "Verlaufstabelle"
+
+#: admin/class-admin.php:664
+msgid "Ils sont peut-être déjà présents dans la file."
+msgstr "Möglicherweise befinden sie sich bereits in der Warteschlange."
+
+#: includes/class-openai.php:153
+msgid "Impossible de convertir l’article en JSON."
+msgstr "Der Beitrag konnte nicht in JSON konvertiert werden."
+
+#: includes/class-posts.php:420
+#, python-format
+msgid "Impossible de copier l’image mise en avant #%d."
+msgstr "Beitragsbild #%d konnte nicht kopiert werden."
+
+#: includes/class-posts.php:343
+msgid "Impossible de créer l’article traduit : "
+msgstr "Der übersetzte Beitrag konnte nicht erstellt werden: "
+
+#: includes/class-posts.php:192
+#, python-format
+msgid "Impossible de récupérer le groupe de traduction WPML de l’article #%d."
+msgstr "Die WPML-Übersetzungsgruppe für Beitrag #%d konnte nicht abgerufen werden."
+
+#: admin/class-admin.php:138
+msgid "Impossible de récupérer l’état des traductions."
+msgstr "Der Übersetzungsstatus konnte nicht abgerufen werden."
+
+#: admin/views/settings.php:846
+msgid "Increase"
+msgstr "Erhöhen"
+
+#: includes/class-openai.php:315
+msgid "La clé API OpenAI est invalide ou a expiré."
+msgstr "Der OpenAI-API-Schlüssel ist ungültig oder abgelaufen."
+
+#: includes/class-openai.php:110
+msgid "La clé API OpenAI n’est pas configurée."
+msgstr "Der OpenAI-API-Schlüssel ist nicht konfiguriert."
+
+#: admin/class-admin.php:427 admin/class-admin.php:773
+msgid "La langue source et la langue cible doivent être différentes."
+msgstr "Quell- und Zielsprache müssen unterschiedlich sein."
+
+#: admin/class-admin.php:421 includes/class-cron.php:42
+msgid "La langue source ou la langue cible est invalide."
+msgstr "Die Quell- oder Zielsprache ist ungültig."
+
+#: includes/class-openai.php:310
+msgid "La requête envoyée à OpenAI est invalide."
+msgstr "Die an OpenAI gesendete Anfrage ist ungültig."
+
+#: includes/class-openai.php:353
+msgid "La réponse renvoyée par OpenAI n'est pas un JSON valide."
+msgstr "Die von OpenAI zurückgegebene Antwort ist kein gültiges JSON."
+
+#: includes/class-openai.php:402
+msgid "La traduction retournée par OpenAI n’est pas un JSON valide."
+msgstr "Die von OpenAI zurückgegebene Übersetzung ist kein gültiges JSON."
+
+#: admin/views/settings.php:388
+msgid "Languages and publication"
+msgstr "Sprachen und Veröffentlichung"
+
+#: admin/views/dashboard.php:443
+msgid "Last batch"
+msgstr "Letzter Durchlauf"
+
+#: admin/views/dashboard.php:675
+msgid "Latest translations"
+msgstr "Neueste Übersetzungen"
+
+#: admin/views/settings.php:927
+msgid "Launch translations"
+msgstr "Übersetzungen starten"
+
+#: includes/class-openai.php:130
+#, python-format
+msgid "Le champ \"%s\" est absent du payload."
+msgstr "Das Feld „%s“ fehlt in der Nutzlast."
+
+#: includes/class-openai.php:325
+msgid "Le modèle OpenAI demandé est introuvable."
+msgstr "Das angeforderte OpenAI-Modell wurde nicht gefunden."
+
+#: includes/class-translator.php:95 includes/class-translator.php:305
+#, python-format
+msgid "Le titre traduit de l’article #%d est vide."
+msgstr "Der übersetzte Titel für Beitrag #%d ist leer."
+
+#: includes/class-posts.php:259
+msgid "Le titre traduit est vide."
+msgstr "Der übersetzte Titel ist leer."
+
+#: includes/class-posts.php:580
+#, python-format
+msgid "Le type de l’article source #%d est introuvable."
+msgstr "Der Typ des Quellbeitrags #%d wurde nicht gefunden."
+
+#: includes/class-posts.php:589
+#, python-format
+msgid "Le type de l’article traduit #%d est introuvable."
+msgstr "Der Typ des übersetzten Beitrags #%d wurde nicht gefunden."
+
+#: admin/class-admin.php:587
+msgid "Les IDs sont invalides, les articles ne sont pas "
+msgstr "Die IDs sind ungültig, die Beiträge sind nicht "
+
+#: includes/class-posts.php:628
+#, python-format
+msgid "Les informations WPML de l’article source #%d sont introuvables."
+msgstr "Die WPML-Informationen für Quellbeitrag #%d wurden nicht gefunden."
+
+#: includes/class-cron.php:248
+#, python-format
+msgid "Les langues de l’article #%d sont invalides."
+msgstr "Die Sprachen für Beitrag #%d sind ungültig."
+
+#: includes/class-openai.php:337
+msgid ""
+"Les serveurs OpenAI sont momentanément indisponibles. Veuillez réessayer "
+"dans quelques minutes."
+msgstr ""
+"Die OpenAI-Server sind vorübergehend nicht verfügbar. Bitte versuchen Sie es"
+" in einigen Minuten erneut."
+
+#: includes/class-cron.php:259 includes/class-posts.php:169
+#, python-format
+msgid "L’article #%d est introuvable."
+msgstr "Beitrag #%d wurde nicht gefunden."
+
+#: includes/class-posts.php:239
+#, python-format
+msgid "L’article source #%d est introuvable."
+msgstr "Quellbeitrag #%d wurde nicht gefunden."
+
+#: includes/class-translator.php:253
+msgid "L’article source transmis est invalide."
+msgstr "Der angegebene Quellbeitrag ist ungültig."
+
+#: includes/class-cron.php:241
+msgid "L’identifiant de l’article dans la file est invalide."
+msgstr "Die Beitrags-ID in der Warteschlange ist ungültig."
+
+#: admin/views/dashboard.php:1001
+msgid "Manage"
+msgstr "Verwalten"
+
+#: admin/views/dashboard.php:63
+msgid "Manage your AI-powered article translations and automations."
+msgstr "Verwalten Sie Ihre KI-gestützten Beitragsübersetzungen und Automatisierungen."
+
+#: admin/views/dashboard.php:843 admin/views/history.php:425
+#: admin/views/history.php:998
+msgid "Manual"
+msgstr "Manuell"
+
+#: admin/views/settings.php:969
+msgid "Maximum"
+msgstr "Maximum"
+
+#: admin/views/settings.php:801
+msgid "Maximum number of articles added to the translation queue."
+msgstr ""
+"Maximale Anzahl von Beiträgen, die zur Übersetzungswarteschlange hinzugefügt"
+" werden."
+
+#: includes/class-diagnostics.php:688
+#, python-format
+msgid "Missing files: %s."
+msgstr "Fehlende Dateien: %s."
+
+#: includes/class-diagnostics.php:258
+#, python-format
+msgid "Missing settings: %s."
+msgstr "Fehlende Einstellungen: %s."
+
+#: admin/views/history.php:294
+msgid "Narrow the results by status, execution type, language or article."
+msgstr "Ergebnisse nach Status, Ausführungstyp, Sprache oder Beitrag eingrenzen."
+
+#: admin/views/dashboard.php:106
+msgid "New automation"
+msgstr "Neue Automatisierung"
+
+#: admin/views/dashboard.php:127
+msgid "New automation — Premium"
+msgstr "Neue Automatisierung — Premium"
+
+#: admin/views/dashboard.php:984
+msgid "Next scheduled translation jobs."
+msgstr "Nächste geplante Übersetzungsaufträge."
+
+#: includes/class-diagnostics.php:586
+#, python-format
+msgid "No WP-Cron event was found for: %s."
+msgstr "Kein WP-Cron-Ereignis gefunden für: %s."
+
+#: admin/views/dashboard.php:537
+msgid "No articles are currently waiting for translation."
+msgstr "Derzeit warten keine Beiträge auf die Übersetzung."
+
+#: admin/views/dashboard.php:1020
+msgid "No automation scheduled"
+msgstr "Keine Automatisierung geplant"
+
+#: admin/views/diagnostics.php:193
+msgid "No blocking issue was detected during the latest diagnostics."
+msgstr "Bei der letzten Diagnose wurde kein blockierendes Problem erkannt."
+
+#: admin/views/diagnostics.php:476
+msgid "No diagnostic result"
+msgstr "Kein Diagnoseergebnis"
+
+#: admin/views/dashboard.php:237
+msgid "No recent failures"
+msgstr "Keine aktuellen Fehler"
+
+#: admin/views/history.php:631
+msgid "No results found"
+msgstr "Keine Ergebnisse gefunden"
+
+#: admin/views/history.php:640
+msgid "No translation operation matches the selected filters."
+msgstr "Kein Übersetzungsvorgang entspricht den ausgewählten Filtern."
+
+#: admin/views/dashboard.php:720
+msgid "No translations yet"
+msgstr "Noch keine Übersetzungen"
+
+#: admin/views/diagnostics.php:22
+msgid "Not tested"
+msgstr "Nicht getestet"
+
+#: admin/views/dashboard.php:267
+msgid "Open diagnostics"
+msgstr "Diagnose öffnen"
+
+#: admin/views/dashboard.php:155
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#: admin/views/settings.php:235 includes/class-diagnostics.php:237
+msgid "OpenAI API key"
+msgstr "OpenAI-API-Schlüssel"
+
+#: includes/class-openai.php:377
+msgid "OpenAI a refusé la traduction : "
+msgstr "OpenAI hat die Übersetzung abgelehnt: "
+
+#: includes/class-diagnostics.php:40 includes/class-diagnostics.php:713
+#: includes/class-diagnostics.php:726 includes/class-diagnostics.php:734
+#: includes/class-diagnostics.php:742
+msgid "OpenAI connection"
+msgstr "OpenAI-Verbindung"
+
+#: admin/views/settings.php:317 includes/class-diagnostics.php:241
+msgid "OpenAI model"
+msgstr "OpenAI-Modell"
+
+#: includes/class-translator.php:77 includes/class-translator.php:287
+#, python-format
+msgid "OpenAI n’a pas renvoyé une traduction valide pour l’article #%d."
+msgstr "OpenAI hat für Beitrag #%d keine gültige Übersetzung zurückgegeben."
+
+#: includes/class-openai.php:394
+msgid "OpenAI n’a retourné aucun texte traduit."
+msgstr "OpenAI hat keinen übersetzten Text zurückgegeben."
+
+#: includes/class-diagnostics.php:119
+msgid "PHP %1$s is installed. PHP %2$s or later is required."
+msgstr "PHP %1$s ist installiert. PHP %2$s oder höher ist erforderlich."
+
+#: includes/class-diagnostics.php:134
+#, python-format
+msgid "PHP %s is installed."
+msgstr "PHP %s ist installiert."
+
+#: includes/class-diagnostics.php:116 includes/class-diagnostics.php:131
+msgid "PHP version"
+msgstr "PHP-Version"
+
+#: admin/views/history.php:610
+msgid "Page %1$d of %2$d"
+msgstr "Seite %1$d von %2$d"
+
+#: admin/views/diagnostics.php:10 admin/views/diagnostics.php:268
+msgid "Passed"
+msgstr "Bestanden"
+
+#: admin/views/dashboard.php:367 admin/views/dashboard.php:629
+msgid "Pending"
+msgstr "Ausstehend"
+
+#: admin/views/dashboard.php:467
+msgid "Permanent failures detected during the latest processing."
+msgstr "Dauerhafte Fehler beim letzten Verarbeitungsvorgang erkannt."
+
+#: admin/class-admin.php:254
+msgid "Plugin diagnostics"
+msgstr "Plugin-Diagnose"
+
+#: includes/class-diagnostics.php:685 includes/class-diagnostics.php:699
+msgid "Plugin files"
+msgstr "Plugin-Dateien"
+
+#: includes/class-diagnostics.php:228 includes/class-diagnostics.php:255
+#: includes/class-diagnostics.php:273 includes/class-diagnostics.php:284
+msgid "Plugin settings"
+msgstr "Plugin-Einstellungen"
+
+#: admin/views/dashboard.php:931
+msgid "Premium"
+msgstr "Premium"
+
+#: admin/views/dashboard.php:949
+msgid "Premium feature"
+msgstr "Premium-Funktion"
+
+#: admin/views/dashboard.php:339
+msgid "Processing"
+msgstr "Verarbeitung"
+
+#: admin/views/settings.php:996
+msgid "Publication"
+msgstr "Veröffentlichung"
+
+#: admin/views/settings.php:568 admin/views/settings.php:1007
+msgid "Published"
+msgstr "Veröffentlicht"
+
+#: includes/class-diagnostics.php:423 includes/class-diagnostics.php:441
+#: includes/class-diagnostics.php:453 includes/class-diagnostics.php:470
+msgid "Queue WP-Cron"
+msgstr "Warteschlange WP-Cron"
+
+#: admin/views/dashboard.php:350 admin/views/dashboard.php:528
+msgid "Queue empty"
+msgstr "Warteschlange leer"
+
+#: admin/views/dashboard.php:684
+msgid "Recently translated WordPress articles."
+msgstr "Kürzlich übersetzte WordPress-Beiträge."
+
+#: admin/views/settings.php:219
+msgid "Required"
+msgstr "Erforderlich"
+
+#: admin/views/dashboard.php:202
+msgid "Required plugin missing"
+msgstr "Erforderliches Plugin fehlt"
+
+#: admin/views/history.php:562
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: admin/views/history.php:87
+msgid "Review completed translations, filter results and quickly find an article."
+msgstr ""
+"Abgeschlossene Übersetzungen prüfen, Ergebnisse filtern und schnell einen "
+"Beitrag finden."
+
+#: admin/views/settings.php:1095
+msgid "Review translated articles before publishing."
+msgstr "Übersetzte Beiträge vor der Veröffentlichung prüfen."
+
+#: admin/views/diagnostics.php:616
+msgid "Review translation settings"
+msgstr "Übersetzungseinstellungen prüfen"
+
+#: admin/views/diagnostics.php:350
+msgid ""
+"Run all non-destructive technical checks again. The OpenAI connection test "
+"is optional."
+msgstr ""
+"Alle nicht destruktiven technischen Prüfungen erneut ausführen. Der OpenAI-"
+"Verbindungstest ist optional."
+
+#: admin/views/diagnostics.php:341 admin/views/diagnostics.php:411
+msgid "Run diagnostics"
+msgstr "Diagnose ausführen"
+
+#: admin/views/diagnostics.php:485
+msgid "Run the diagnostics to check the plugin configuration."
+msgstr "Diagnose ausführen, um die Plugin-Konfiguration zu prüfen."
+
+#: admin/views/settings.php:1010
+msgid "Same as source"
+msgstr "Wie Quelle"
+
+#: admin/views/settings.php:583
+msgid "Same status as source article"
+msgstr "Gleicher Status wie Quellbeitrag"
+
+#: admin/views/settings.php:900
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+#: admin/views/settings.php:881
+msgid "Save your configuration"
+msgstr "Konfiguration speichern"
+
+#: admin/views/dashboard.php:912
+msgid "Scheduled automations"
+msgstr "Geplante Automatisierungen"
+
+#: admin/views/dashboard.php:958
+msgid "Scheduled automations are available with SmartTranslate AI Premium."
+msgstr "Geplante Automatisierungen sind mit SmartTranslate AI Premium verfügbar."
+
+#: admin/views/dashboard.php:424
+msgid "Scheduled translation rules currently enabled."
+msgstr "Derzeit aktivierte geplante Übersetzungsregeln."
+
+#: admin/views/history.php:530
+msgid "Search by title or article ID"
+msgstr "Nach Titel oder Beitrags-ID suchen"
+
+#: admin/views/settings.php:723
+msgid "Select by article IDs"
+msgstr "Nach Beitrags-IDs auswählen"
+
+#: admin/views/settings.php:686
+msgid "Select the next untranslated WordPress articles automatically."
+msgstr "Die nächsten noch nicht übersetzten WordPress-Beiträge automatisch auswählen."
+
+#: admin/views/settings.php:276
+msgid "Show or hide the API key"
+msgstr "API-Schlüssel anzeigen oder ausblenden"
+
+#: admin/views/history.php:238
+msgid "Showing your 10 most recent translations"
+msgstr "Ihre 10 neuesten Übersetzungen werden angezeigt"
+
+#: admin/class-admin.php:214 admin/class-admin.php:215
+#: admin/views/dashboard.php:54 admin/views/diagnostics.php:76
+#: admin/views/settings.php:102
+msgid "SmartTranslate AI"
+msgstr "SmartTranslate AI"
+
+#: admin/views/diagnostics.php:148
+msgid "Some checks require your attention"
+msgstr "Einige Prüfungen erfordern Ihre Aufmerksamkeit"
+
+#: admin/views/history.php:786
+msgid "Source article"
+msgstr "Quellbeitrag"
+
+#: admin/views/history.php:828
+msgid "Source article deleted"
+msgstr "Quellbeitrag gelöscht"
+
+#: admin/views/settings.php:417
+msgid "Source language"
+msgstr "Quellsprache"
+
+#: admin/views/dashboard.php:86 admin/views/history.php:108
+#: admin/views/settings.php:1031
+msgid "Start translations"
+msgstr "Übersetzungen starten"
+
+#: admin/views/history.php:340
+msgid "Status"
+msgstr "Status"
+
+#: admin/views/history.php:161 admin/views/history.php:368
+#: admin/views/history.php:1016
+msgid "Successful"
+msgstr "Erfolgreich"
+
+#: admin/views/dashboard.php:226
+msgid "System status"
+msgstr "Systemstatus"
+
+#: admin/views/history.php:454 admin/views/settings.php:470
+msgid "Target language"
+msgstr "Zielsprache"
+
+#: admin/views/settings.php:297
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+#: admin/class-admin.php:133
+msgid "Test en cours…"
+msgstr "Test läuft…"
+
+#: admin/views/diagnostics.php:384
+msgid "Test the OpenAI connection"
+msgstr "OpenAI-Verbindung testen"
+
+#: admin/views/settings.php:1077
+msgid "Test your OpenAI connection."
+msgstr "Testen Sie Ihre OpenAI-Verbindung."
+
+#: includes/class-diagnostics.php:736
+msgid "The OpenAI connection is working."
+msgstr "Die OpenAI-Verbindung funktioniert."
+
+#: includes/class-diagnostics.php:715
+msgid "The OpenAI service is unavailable."
+msgstr "Der OpenAI-Dienst ist nicht verfügbar."
+
+#: includes/class-diagnostics.php:42
+msgid "The OpenAI test was not run. Enable the external connection test to check it."
+msgstr ""
+"Der OpenAI-Test wurde nicht ausgeführt. Aktivieren Sie den externen "
+"Verbindungstest, um ihn zu prüfen."
+
+#: includes/class-diagnostics.php:488
+msgid "The automations option is invalid."
+msgstr "Die Automatisierungsoption ist ungültig."
+
+#: includes/class-diagnostics.php:330
+#, python-format
+msgid "The database table %s does not exist."
+msgstr "Die Datenbanktabelle %s existiert nicht."
+
+#: includes/class-diagnostics.php:311
+msgid "The history service is unavailable."
+msgstr "Der Verlaufsdienst ist nicht verfügbar."
+
+#: includes/class-diagnostics.php:456
+#, python-format
+msgid "The next queue execution is scheduled for %s."
+msgstr "Die nächste Ausführung der Warteschlange ist für %s geplant."
+
+#: admin/views/diagnostics.php:158
+msgid "The plugin configuration looks healthy"
+msgstr "Die Plugin-Konfiguration sieht fehlerfrei aus"
+
+#: admin/views/diagnostics.php:153
+msgid "The plugin is working with warnings"
+msgstr "Das Plugin funktioniert mit Warnungen"
+
+#: includes/class-diagnostics.php:230
+msgid "The plugin settings are invalid."
+msgstr "Die Plugin-Einstellungen sind ungültig."
+
+#: includes/class-diagnostics.php:443
+msgid "The queue contains articles, but no processing event is scheduled."
+msgstr ""
+"Die Warteschlange enthält Beiträge, aber es ist kein Verarbeitungsvorgang "
+"geplant."
+
+#: includes/class-diagnostics.php:275
+msgid "The source and target languages are identical."
+msgstr "Quell- und Zielsprache sind identisch."
+
+#: includes/class-diagnostics.php:472
+msgid "The translation queue is empty. No processing event is required."
+msgstr ""
+"Die Übersetzungswarteschlange ist leer. Kein Verarbeitungsvorgang "
+"erforderlich."
+
+#: includes/class-diagnostics.php:368
+msgid "The translation queue is invalid."
+msgstr "Die Übersetzungswarteschlange ist ungültig."
+
+#: includes/class-diagnostics.php:615
+msgid "The translation status is invalid."
+msgstr "Der Übersetzungsstatus ist ungültig."
+
+#: admin/views/settings.php:890
+msgid "These settings will be used for manual translation launches."
+msgstr "Diese Einstellungen werden für manuell gestartete Übersetzungen verwendet."
+
+#: admin/views/diagnostics.php:393
+msgid "This sends a small external request to OpenAI."
+msgstr "Dadurch wird eine kleine externe Anfrage an OpenAI gesendet."
+
+#: admin/views/history.php:136
+msgid "Total operations"
+msgstr "Vorgänge insgesamt"
+
+#: admin/views/diagnostics.php:243
+msgid "Total tests"
+msgstr "Tests insgesamt"
+
+#: admin/class-admin.php:139
+msgid ""
+"Traduction en cours : %1$d article(s) traduit(s) sur %2$d. Article(s) "
+"restant(s) : %3$d. Échec(s) : %4$d."
+msgstr ""
+"Übersetzung läuft: %1$d Beitrag/Beiträge von %2$d übersetzt. Verbleibend: "
+"%3$d. Fehler: %4$d."
+
+#: admin/views/settings.php:732
+msgid "Translate only the articles whose WordPress IDs you provide."
+msgstr "Nur die Beiträge übersetzen, deren WordPress-IDs Sie angeben."
+
+#: admin/views/history.php:873
+msgid "Translated article"
+msgstr "Übersetzter Beitrag"
+
+#: admin/views/history.php:961
+msgid "Translated article deleted"
+msgstr "Übersetzter Beitrag gelöscht"
+
+#: admin/views/dashboard.php:309
+msgid "Translated articles"
+msgstr "Übersetzte Beiträge"
+
+#: admin/class-admin.php:236 admin/class-admin.php:237
+#: admin/views/settings.php:112
+msgid "Translation"
+msgstr "Übersetzung"
+
+#: admin/class-admin.php:245 admin/views/history.php:78
+msgid "Translation history"
+msgstr "Übersetzungsverlauf"
+
+#: admin/views/history.php:1121
+msgid "Translation history pagination"
+msgstr "Seitennavigation des Übersetzungsverlaufs"
+
+#: admin/views/history.php:582
+msgid "Translation operations"
+msgstr "Übersetzungsvorgänge"
+
+#: admin/views/dashboard.php:485 includes/class-diagnostics.php:366
+#: includes/class-diagnostics.php:388 includes/class-diagnostics.php:404
+msgid "Translation queue"
+msgstr "Übersetzungswarteschlange"
+
+#: admin/views/settings.php:522 includes/class-diagnostics.php:613
+#: includes/class-diagnostics.php:632 includes/class-diagnostics.php:646
+msgid "Translation status"
+msgstr "Übersetzungsstatus"
+
+#: admin/views/dashboard.php:318
+msgid "Translations successfully created by the plugin."
+msgstr "Vom Plugin erfolgreich erstellte Übersetzungen."
+
+#: admin/views/diagnostics.php:591
+msgid "Understanding the results"
+msgstr "Ergebnisse verstehen"
+
+#: admin/class-admin.php:135
+msgid "Une erreur AJAX est survenue."
+msgstr "Ein AJAX-Fehler ist aufgetreten."
+
+#: includes/class-diagnostics.php:635
+#, python-format
+msgid "Unknown translation status: %s."
+msgstr "Unbekannter Übersetzungsstatus: %s."
+
+#: admin/views/dashboard.php:1099
+msgid "Unnamed automation"
+msgstr "Unbenannte Automatisierung"
+
+#: admin/views/dashboard.php:975
+msgid "Upcoming automations"
+msgstr "Bevorstehende Automatisierungen"
+
+#: admin/views/history.php:267
+msgid "Upgrade to Premium"
+msgstr "Auf Premium upgraden"
+
+#: admin/views/history.php:247
+msgid ""
+"Upgrade to SmartTranslate AI Premium to access your complete translation "
+"history."
+msgstr ""
+"Auf SmartTranslate AI Premium upgraden, um auf den vollständigen "
+"Übersetzungsverlauf zuzugreifen."
+
+#: admin/views/settings.php:1086
+msgid "Use Draft status for your first tests."
+msgstr "Für die ersten Tests den Status „Entwurf“ verwenden."
+
+#: admin/views/history.php:940
+msgid "View"
+msgstr "Anzeigen"
+
+#: admin/views/dashboard.php:701
+msgid "View all"
+msgstr "Alle anzeigen"
+
+#: admin/views/history.php:1059
+msgid "View error details"
+msgstr "Fehlerdetails anzeigen"
+
+#: admin/views/settings.php:140
+msgid "View translation history"
+msgstr "Übersetzungsverlauf anzeigen"
+
+#: includes/class-openai.php:320
+msgid "Votre compte OpenAI n'est pas autorisé à utiliser cette fonctionnalité."
+msgstr "Ihr OpenAI-Konto ist nicht berechtigt, diese Funktion zu verwenden."
+
+#: includes/class-openai.php:330
+msgid ""
+"Votre quota OpenAI est épuisé ou la limite de requêtes a été atteinte. "
+"Vérifiez votre facturation OpenAI."
+msgstr ""
+"Ihr OpenAI-Kontingent ist aufgebraucht oder das Anfragelimit wurde erreicht."
+" Prüfen Sie Ihre OpenAI-Abrechnung."
+
+#: admin/class-admin.php:343 admin/class-admin.php:731
+#: admin/class-dashboard.php:21 admin/class-history.php:29
+msgid "Vous n’avez pas les droits nécessaires."
+msgstr "Sie haben nicht die erforderlichen Berechtigungen."
+
+#: includes/class-diagnostics.php:145 includes/class-diagnostics.php:154
+#: includes/class-diagnostics.php:165
+msgid "WPML"
+msgstr "WPML"
+
+#: includes/class-diagnostics.php:168
+#, python-format
+msgid "WPML %s is active."
+msgstr "WPML %s ist aktiv."
+
+#: includes/class-diagnostics.php:156
+msgid "WPML is active, but its language API is unavailable."
+msgstr "WPML ist aktiv, aber seine Sprach-API ist nicht verfügbar."
+
+#: includes/class-diagnostics.php:147
+msgid "WPML is not active."
+msgstr "WPML ist nicht aktiv."
+
+#: includes/class-diagnostics.php:188 includes/class-diagnostics.php:208
+msgid "WPML languages"
+msgstr "WPML-Sprachen"
+
+#: includes/class-posts.php:674
+#, python-format
+msgid "WPML n’a créé aucune information linguistique pour l’article traduit #%d."
+msgstr "WPML hat keine Sprachinformationen für den übersetzten Beitrag #%d erstellt."
+
+#: includes/class-posts.php:567
+msgid ""
+"WPML n’est pas complètement initialisé : l’action "
+"wpml_set_element_language_details est indisponible."
+msgstr ""
+"WPML ist nicht vollständig initialisiert: Die Aktion "
+"wpml_set_element_language_details ist nicht verfügbar."
+
+#: admin/views/diagnostics.php:14
+msgid "Warning"
+msgstr "Warnung"
+
+#: admin/views/diagnostics.php:293
+msgid "Warnings"
+msgstr "Warnungen"
+
+#: includes/class-diagnostics.php:88
+msgid "WordPress %1$s is installed. Version %2$s or later is recommended."
+msgstr "WordPress %1$s ist installiert. Version %2$s oder höher wird empfohlen."
+
+#: includes/class-diagnostics.php:103
+#, python-format
+msgid "WordPress %s is installed."
+msgstr "WordPress %s ist installiert."
+
+#: includes/class-diagnostics.php:425
+msgid "WordPress WP-Cron is disabled. A server cron must call wp-cron.php."
+msgstr "WordPress WP-Cron ist deaktiviert. Ein Server-Cron muss wp-cron.php aufrufen."
+
+#: includes/class-translator.php:135
+#, python-format
+msgid "WordPress n’a pas créé la traduction de l’article #%d."
+msgstr "WordPress hat die Übersetzung für Beitrag #%d nicht erstellt."
+
+#: includes/class-diagnostics.php:85 includes/class-diagnostics.php:100
+msgid "WordPress version"
+msgstr "WordPress-Version"
+
+#: admin/class-diagnostics.php:13
+msgid "You do not have the required permissions."
+msgstr "Sie haben nicht die erforderlichen Berechtigungen."
+
+#: admin/views/settings.php:244
+msgid "Your key is used to send article content to OpenAI."
+msgstr "Ihr Schlüssel wird verwendet, um Beitragsinhalte an OpenAI zu senden."
+
+#: admin/views/dashboard.php:729
+msgid "Your latest translated articles will appear here."
+msgstr "Ihre zuletzt übersetzten Beiträge werden hier angezeigt."
+
+#: admin/views/diagnostics.php:215
+msgid "checks passed"
+msgstr "Prüfungen bestanden"
+
+#: includes/class-diagnostics.php:461
+msgid "d/m/Y \\a\\\t H:i:s"
+msgstr "d/m/Y \\a\\\t H:i:s"
+
+#: admin/class-admin.php:588
+msgid "dans la langue source ou leurs traductions existent déjà."
+msgstr "in der Quellsprache oder ihre Übersetzungen existieren bereits."
+
+#: includes/class-openai.php:378
+msgid "raison inconnue"
+msgstr "unbekannter Grund"
+
+#: admin/views/settings.php:264
+msgid "sk-proj-…"
+msgstr "sk-proj-…"
+
+#: includes/class-diagnostics.php:245
+msgid "source language"
+msgstr "Quellsprache"
+
+#: admin/class-admin.php:684
+msgid "sélection automatique"
+msgstr "automatische Auswahl"
+
+#: admin/class-admin.php:683
+msgid "sélection manuelle"
+msgstr "manuelle Auswahl"
+
+#: includes/class-diagnostics.php:249
+msgid "target language"
+msgstr "Zielsprache"
+
+#: admin/views/faq.php
+msgid "Frequently asked questions"
+msgstr "Häufig gestellte Fragen"
+
+#: admin/views/faq.php
+msgid "FAQ"
+msgstr "FAQ"
+
+#: admin/views/faq.php
+msgid "You do not have permission to access this page."
+msgstr "Sie haben keine Berechtigung, auf diese Seite zuzugreifen."
+
+#: admin/views/faq.php
+msgid "Getting started"
+msgstr "Erste Schritte"
+
+#: admin/views/faq.php
+msgid "What does SmartTranslate AI require?"
+msgstr "Was benötigt SmartTranslate AI?"
+
+#: admin/views/faq.php
+msgid ""
+"SmartTranslate AI requires WordPress, WPML Multilingual CMS and your own "
+"OpenAI API key. The Premium add-on also requires an active SmartTranslate AI"
+" Premium license."
+msgstr ""
+"SmartTranslate AI benötigt WordPress, WPML Multilingual CMS und Ihren "
+"eigenen OpenAI-API-Schlüssel. Das Premium-Add-on benötigt außerdem eine "
+"aktive SmartTranslate-AI-Premium-Lizenz."
+
+#: admin/views/faq.php
+msgid "Do I need a ChatGPT Plus subscription?"
+msgstr "Benötige ich ein ChatGPT-Plus-Abonnement?"
+
+#: admin/views/faq.php
+msgid ""
+"No. ChatGPT Plus is not required. SmartTranslate AI uses the OpenAI API, "
+"which is a separate service and requires an API key."
+msgstr ""
+"Nein. ChatGPT Plus ist nicht erforderlich. SmartTranslate AI verwendet die "
+"OpenAI API, einen separaten Dienst, der einen API-Schlüssel benötigt."
+
+#: admin/views/faq.php
+msgid "Is OpenAI usage included with SmartTranslate AI Premium?"
+msgstr "Ist die OpenAI-Nutzung in SmartTranslate AI Premium enthalten?"
+
+#: admin/views/faq.php
+msgid ""
+"No. OpenAI API usage is billed separately by OpenAI. You use your own API "
+"key and remain in control of your OpenAI account and usage."
+msgstr ""
+"Nein. Die Nutzung der OpenAI API wird von OpenAI separat abgerechnet. Sie "
+"verwenden Ihren eigenen API-Schlüssel und behalten die Kontrolle über Ihr "
+"OpenAI-Konto und Ihre Nutzung."
+
+#: admin/views/faq.php
+msgid "Translations"
+msgstr "Übersetzungen"
+
+#: admin/views/faq.php
+msgid "Can I review translations before publishing them?"
+msgstr "Kann ich Übersetzungen vor der Veröffentlichung prüfen?"
+
+#: admin/views/faq.php
+msgid ""
+"Yes. Choose Draft as the translation status. This lets you review and edit "
+"the translated article before publishing it."
+msgstr ""
+"Ja. Wählen Sie Entwurf als Übersetzungsstatus. So können Sie den übersetzten"
+" Artikel vor der Veröffentlichung prüfen und bearbeiten."
+
+#: admin/views/faq.php
+msgid "Can I translate a specific article by its WordPress ID?"
+msgstr "Kann ich einen bestimmten Artikel über seine WordPress-ID übersetzen?"
+
+#: admin/views/faq.php
+msgid ""
+"Yes. Choose Select by article IDs and enter the WordPress ID of the source "
+"article. The Free edition processes one article at a time."
+msgstr ""
+"Ja. Wählen Sie Nach Artikel-IDs auswählen und geben Sie die WordPress-ID des"
+" Quellartikels ein. Die kostenlose Version verarbeitet jeweils einen "
+"Artikel."
+
+#: admin/views/faq.php
+msgid "Does SmartTranslate AI overwrite an existing WPML translation?"
+msgstr "Überschreibt SmartTranslate AI eine vorhandene WPML-Übersetzung?"
+
+#: admin/views/faq.php
+msgid ""
+"No. Articles that already have a translation in the selected target language"
+" are skipped."
+msgstr ""
+"Nein. Artikel, für die bereits eine Übersetzung in der gewählten Zielsprache"
+" vorhanden ist, werden übersprungen."
+
+#: admin/views/faq.php
+msgid "Why does SmartTranslate AI say that no article was found?"
+msgstr "Warum meldet SmartTranslate AI, dass kein Artikel gefunden wurde?"
+
+#: admin/views/faq.php
+msgid ""
+"Check that the source and target languages are different, that the article "
+"belongs to the selected source language, and that it does not already have a"
+" WPML translation in the target language."
+msgstr ""
+"Prüfen Sie, ob Quell- und Zielsprache unterschiedlich sind, der Artikel zur "
+"gewählten Quellsprache gehört und noch keine WPML-Übersetzung in der "
+"Zielsprache vorhanden ist."
+
+#: admin/views/faq.php
+msgid "Do translations continue if I close my browser?"
+msgstr "Werden Übersetzungen fortgesetzt, wenn ich den Browser schließe?"
+
+#: admin/views/faq.php
+msgid "Free and Premium"
+msgstr "Kostenlos und Premium"
+
+#: admin/views/faq.php
+msgid "What is the main limitation of the Free edition?"
+msgstr "Was ist die wichtigste Einschränkung der kostenlosen Version?"
+
+#: admin/views/faq.php
+msgid ""
+"The Free edition adds one article per launch to the translation queue. It is"
+" designed for testing and occasional translations."
+msgstr ""
+"Die kostenlose Version fügt pro Start einen Artikel zur "
+"Übersetzungswarteschlange hinzu. Sie ist für Tests und gelegentliche "
+"Übersetzungen gedacht."
+
+#: admin/views/faq.php
+msgid "What does SmartTranslate AI Premium add?"
+msgstr "Was bietet SmartTranslate AI Premium zusätzlich?"
+
+#: admin/views/faq.php
+msgid "Can I schedule automatic translations?"
+msgstr "Kann ich automatische Übersetzungen planen?"
+
+#: admin/views/faq.php
+msgid ""
+"Yes, with SmartTranslate AI Premium. Automations can periodically find "
+"untranslated content and add it to the translation queue."
+msgstr ""
+"Ja, mit SmartTranslate AI Premium. Automatisierungen können regelmäßig nicht"
+" übersetzte Inhalte finden und der Übersetzungswarteschlange hinzufügen."
+
+#: admin/views/faq.php
+msgid "Troubleshooting"
+msgstr "Fehlerbehebung"
+
+#: admin/views/faq.php
+msgid "What should I check when a translation fails?"
+msgstr "Was sollte ich prüfen, wenn eine Übersetzung fehlschlägt?"
+
+#: admin/views/faq.php
+msgid "Why can a translation remain pending?"
+msgstr "Warum kann eine Übersetzung ausstehend bleiben?"
+
+#: admin/views/faq.php
+msgid "Which languages can I use?"
+msgstr "Welche Sprachen kann ich verwenden?"
+
+#: admin/views/faq.php
+msgid ""
+"SmartTranslate AI uses the active languages configured in WPML. Translation "
+"quality can vary depending on the language pair, subject and source content."
+msgstr ""
+"SmartTranslate AI verwendet die in WPML konfigurierten aktiven Sprachen. Die"
+" Übersetzungsqualität kann je nach Sprachpaar, Thema und Quellinhalt "
+"variieren."
+
+#: admin/views/faq.php
+msgid ""
+"Find quick answers about installation, translations, Premium features and "
+"troubleshooting."
+msgstr ""
+"Finden Sie schnelle Antworten zu Installation, Übersetzungen, Premium-"
+"Funktionen und Fehlerbehebung."
+
+#: admin/views/faq.php
+msgid ""
+"For the best first test, configure WPML and your OpenAI API key, then create"
+" translations as drafts so you can review them before publication."
+msgstr ""
+"Für einen optimalen ersten Test konfigurieren Sie WPML und Ihren OpenAI-API-"
+"Schlüssel und erstellen Übersetzungen zunächst als Entwürfe."
+
+#: admin/views/faq.php
+msgid "Still need help?"
+msgstr "Benötigen Sie weitere Hilfe?"
+
+#: admin/views/faq.php
+msgid "Run Diagnostics before contacting support"
+msgstr "Führen Sie die Diagnose aus, bevor Sie den Support kontaktieren"
+
+#: admin/views/faq.php
+msgid ""
+"Diagnostics checks the main requirements and gives you useful technical "
+"information when something is not working as expected."
+msgstr ""
+"Die Diagnose prüft die wichtigsten Voraussetzungen und liefert hilfreiche "
+"technische Informationen, wenn etwas nicht wie erwartet funktioniert."
+
+#: admin/views/faq.php
+msgid ""
+"Yes. Once added to the queue, translations continue in the background even "
+"if you close your browser, as long as WordPress can run its scheduled tasks "
+"normally."
+msgstr ""
+"Ja. Sobald Übersetzungen zur Warteschlange hinzugefügt wurden, laufen sie im"
+" Hintergrund weiter, auch wenn du den Browser schließt, sofern WordPress "
+"seine geplanten Aufgaben normal ausführen kann."
+
+#: admin/views/faq.php
+msgid ""
+"Premium adds bulk translations, scheduled automations and complete "
+"translation history."
+msgstr ""
+"Premium bietet Stapelübersetzungen, geplante Automatisierungen und einen "
+"vollständigen Übersetzungsverlauf."
+
+#: admin/views/faq.php
+msgid ""
+"Open Diagnostics and check WPML, the OpenAI connection and the plugin files."
+" Diagnostics also checks whether WordPress can run the background tasks used"
+" for translations. The History page can show the error recorded for a failed"
+" translation."
+msgstr ""
+"Öffne die Diagnose und prüfe WPML, die OpenAI-Verbindung und die Plugin-"
+"Dateien. Die Diagnose prüft außerdem, ob WordPress die für Übersetzungen "
+"verwendeten Hintergrundaufgaben ausführen kann. Auf der Verlaufsseite kann "
+"der für eine fehlgeschlagene Übersetzung gespeicherte Fehler angezeigt "
+"werden."
+
+#: admin/views/faq.php
+msgid ""
+"Pending articles are waiting for WordPress to process the translation queue "
+"in the background. If they stay pending for an unusually long time, run "
+"Diagnostics and check the background task status."
+msgstr ""
+"Ausstehende Artikel warten darauf, dass WordPress die "
+"Übersetzungswarteschlange im Hintergrund verarbeitet. Wenn sie ungewöhnlich "
+"lange ausstehend bleiben, führe die Diagnose aus und prüfe den Status der "
+"Hintergrundaufgaben."
+
+#: admin/class-admin.php:680
+msgid "%1$d article(s) ajouté(s) à la file (%2$s). IDs : #%3$s"
+msgstr "%d Beitrag/Beiträge zur Warteschlange hinzugefügt (%s). IDs: #%s"
+
+#: admin/class-admin.php:690
+msgid " %1$d ID(s) ignoré(s) : #%2$s."
+msgstr " %d ID(s) ignoriert: #%s."
+
+#: includes/class-translator.php:52
+msgid "Aucun article en \"%1$s\" sans traduction \"%2$s\" n’a été trouvé."
+msgstr "Kein Beitrag in „%s“ ohne eine Übersetzung in „%s“ wurde gefunden."
+
+#: includes/class-translator.php:172
+msgid "Échec de la traduction de l’article #%1$d : %2$s"
+msgstr "Übersetzung von Beitrag #%d fehlgeschlagen: %s"
+
+#: includes/class-translator.php:268
+msgid "Une traduction en \"%1$s\" existe déjà pour l’article #%2$d."
+msgstr "Eine Übersetzung in „%s“ existiert bereits für Beitrag #%d."
+
+#: includes/class-openai.php:343
+msgid "Erreur OpenAI (%1$d) : %2$s"
+msgstr "OpenAI-Fehler (%d): %s"
+
+#: includes/class-posts.php:479
+msgid "Impossible de récupérer la taxonomie \"%1$s\" : %2$s"
+msgstr "Taxonomie „%s“ konnte nicht abgerufen werden: %s"
+
+#: includes/class-posts.php:542
+msgid "Impossible de copier la taxonomie \"%1$s\" : %2$s"
+msgstr "Taxonomie „%s“ konnte nicht kopiert werden: %s"
+
+#: includes/class-posts.php:598
+msgid ""
+"Les types des articles sont différents : source \"%1$s\", traduction "
+"\"%2$s\"."
+msgstr "Die Beitragstypen unterscheiden sich: Quelle „%s“, Übersetzung „%s“."
+
+#: includes/class-posts.php:683
+msgid ""
+"WPML a placé l’article traduit #%1$d dans le groupe #%2$d au lieu du groupe "
+"#%3$d."
+msgstr ""
+"WPML hat den übersetzten Beitrag #%d der Gruppe #%d statt der Gruppe #%d "
+"zugeordnet."
+
+#: includes/class-posts.php:694
+msgid ""
+"WPML a enregistré la langue \"%1$s\" pour l’article #%2$d au lieu de "
+"\"%3$s\"."
+msgstr "WPML hat für Beitrag #%d die Sprache „%s“ statt „%s“ gespeichert."
+
+#: includes/class-cron.php:358
+msgid "Traductions terminées : %1$d article(s) traduit(s) sur %2$d. %3$d échec(s)."
+msgstr "Übersetzungen abgeschlossen: %d Beitrag/Beiträge von %d übersetzt. %d Fehler."
+
+#: includes/class-cron.php:406
+msgid "Échec définitif de l’article #%1$d : %2$s"
+msgstr "Dauerhafter Fehler für Beitrag #%d: %s"
+

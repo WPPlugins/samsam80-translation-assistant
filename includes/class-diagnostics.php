@@ -179,7 +179,7 @@ class SAMSAM80_TA_Diagnostics
     private function checkWpmlLanguages(): array
     {
         $languages = apply_filters(
-            'wpml_active_languages',
+            'wpml_active_languages', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official WPML hook.
             null,
             [
                 'skip_missing' => 0,
